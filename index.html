@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Glosarium Pelajar Nusantara - Pusat istilah pelajaran SMP Indonesia yang lengkap dan mudah dipahami">
+    <title>Glosarium Pelajar Nusantara | Semua Istilah Pelajaran SMP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --secondary: #059669;
+            --secondary-light: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --info: #06b6d4;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --bg-main: #f0f4f8;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        .dark {
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --secondary-light: #34d399;
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --gray-800: #0f172a;
+            --gray-900: #020617;
+        }
+
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-arabic { font-family: 'Amiri', serif; }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .gradient-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #047857 100%);
+        }
+
+        .gradient-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #059669 100%);
+        }
+
+        .dark .gradient-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #064e3b 100%);
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--gray-100); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--gray-400); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gray-500); }
+        .dark ::-webkit-scrollbar-track { background: var(--gray-800); }
+        .dark ::-webkit-scrollbar-thumb { background: var(--gray-600); }
+
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+        .btn-secondary { background-color: var(--secondary); color: white; }
+        .btn-secondary:hover { background-color: #047857; }
+
+        .input-field {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+
+        .modal-overlay { animation: fadeIn 0.2s ease; }
+        .modal-content { animation: slideUp 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .scale-in { animation: scaleIn 0.3s ease; }
+
+        .category-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .category-card.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .badge { display: inline-flex; align-items: center; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+
+        .search-result-item {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .search-result-item:hover {
+            background-color: var(--gray-100);
+            transform: translateX(4px);
+        }
+        .dark .search-result-item:hover { background-color: var(--gray-800); }
+
+        .flashcard { perspective: 1000px; }
+        .flashcard-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 1rem; padding: 2rem; text-align: center;
+        }
+        .flashcard-back { transform: rotateY(180deg); }
+
+        .nav-link {
+            position: relative; transition: color 0.2s; font-weight: 500;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--primary);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link.active { color: var(--primary); }
+
+        .skeleton {
+            background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        .toast { animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s forwards; }
+        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideOutRight { to { transform: translateX(120%); opacity: 0; } }
+
+        .difficulty-easy { background-color: #d1fae5; color: #065f46; }
+        .difficulty-medium { background-color: #fef3c7; color: #92400e; }
+        .difficulty-hard { background-color: #fee2e2; color: #991b1b; }
+        .dark .difficulty-easy { background-color: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .dark .difficulty-medium { background-color: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .dark .difficulty-hard { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+        .status-active { background-color: #d1fae5; color: #065f46; }
+        .status-draft { background-color: #fef3c7; color: #92400e; }
+        .status-review { background-color: #dbeafe; color: #1e40af; }
+        .dark .status-active { background-color: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .dark .status-draft { background-color: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .dark .status-review { background-color: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+
+        .term-card { transition: all 0.3s; cursor: pointer; }
+        .term-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            border-color: var(--primary-light);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(148, 163, 184, 0.1); }
+
+        .quiz-option { transition: all 0.2s; cursor: pointer; }
+        .quiz-option:hover { transform: translateX(4px); background-color: var(--gray-100); }
+        .quiz-option.selected { background-color: var(--primary); color: white; border-color: var(--primary); }
+        .quiz-option.correct { background-color: var(--success); color: white; border-color: var(--success); }
+        .quiz-option.wrong { background-color: var(--danger); color: white; border-color: var(--danger); }
+        .dark .quiz-option:hover { background-color: var(--gray-700); }
+
+        .progress-bar { height: 8px; background-color: var(--gray-200); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%); transition: width 0.5s ease; }
+        .dark .progress-bar { background-color: var(--gray-700); }
+
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--gray-300); transition: .3s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(20px); }
+        .dark .slider { background-color: var(--gray-600); }
+
+        .sidebar-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.5rem; color: var(--text-muted); transition: all 0.2s; cursor: pointer; font-weight: 500; }
+        .sidebar-link:hover { background-color: var(--gray-100); color: var(--primary); }
+        .sidebar-link.active { background-color: var(--primary); color: white; }
+        .dark .sidebar-link:hover { background-color: var(--gray-800); }
+
+        .tab-btn { padding: 0.75rem 1.5rem; border-bottom: 2px solid transparent; transition: all 0.2s; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .tab-btn:hover { color: var(--primary); }
+
+        .stat-card { background: var(--bg-card); border-radius: 1rem; padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s; }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+
+        .hide { display: none !important; }
+
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); } 70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
+
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+
+        .filter-chip { display: inline-flex; align-items: center; padding: 0.5rem 1rem; border-radius: 9999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .filter-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .grid-bg {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="sticky top-0 z-40 backdrop-blur-lg bg-white/80 dark:bg-slate-900/80 border-b border-gray-200 dark:border-slate-700 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center text-white font-bold text-lg shadow-lg">GN</div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-tight">Glosarium Nusantara</h1>
+                        <p class="text-xs text-gray-500 dark:text-slate-400">Pusat Istilah Pelajaran SMP</p>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-1">
+                    <a onclick="navigate('home')" class="nav-link active px-4 py-2 cursor-pointer" data-page="home">Beranda</a>
+                    <a onclick="navigate('glosarium')" class="nav-link px-4 py-2 cursor-pointer" data-page="glosarium">Glosarium</a>
+                    <a onclick="navigate('pelajaran')" class="nav-link px-4 py-2 cursor-pointer" data-page="pelajaran">Mata Pelajaran</a>
+                    <a onclick="navigate('quiz')" class="nav-link px-4 py-2 cursor-pointer" data-page="quiz">Quiz</a>
+                    <a onclick="navigate('flashcard')" class="nav-link px-4 py-2 cursor-pointer" data-page="flashcard">Flashcard</a>
+                    <a onclick="navigate('favorit')" class="nav-link px-4 py-2 cursor-pointer" data-page="favorit">Favorit</a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition" title="Dark Mode">
+                        <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </button>
+                    <button onclick="navigate('favorit')" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition relative" title="Favorit">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        <span id="fav-count-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold hide">0</span>
+                    </button>
+                    <button onclick="navigate('bookmark')" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition relative" title="Bookmark">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                        <span id="bm-count-badge" class="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold hide">0</span>
+                    </button>
+                    <button onclick="openAdminLogin()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white font-semibold hover:shadow-lg transition text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        Admin
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white dark:bg-slate-900 shadow-2xl z-50 p-6">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="font-bold text-lg">Menu</h3>
+            <button onclick="toggleMobileMenu()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="flex flex-col gap-2">
+            <a onclick="navigate('home'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Beranda</a>
+            <a onclick="navigate('glosarium'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Glosarium</a>
+            <a onclick="navigate('pelajaran'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Mata Pelajaran</a>
+            <a onclick="navigate('quiz'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Quiz</a>
+            <a onclick="navigate('flashcard'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Flashcard</a>
+            <a onclick="navigate('favorit'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Favorit</a>
+            <a onclick="navigate('bookmark'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Bookmark</a>
+            <a onclick="navigate('riwayat'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Riwayat</a>
+            <a onclick="navigate('catatan'); toggleMobileMenu()" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer">Catatan Siswa</a>
+            <a onclick="openAdminLogin(); toggleMobileMenu()" class="px-4 py-3 rounded-lg gradient-primary text-white cursor-pointer">Admin Panel</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page">
+            <!-- Hero Section -->
+            <section class="relative rounded-3xl overflow-hidden mb-8 gradient-hero text-white">
+                <div class="absolute inset-0 grid-bg opacity-30"></div>
+                <div class="relative px-6 py-12 md:px-12 md:py-20">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+                            <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
+                            <span class="text-sm font-medium">Modern Education 2026</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+                            Glosarium Pelajar<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-green-300">Nusantara</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-blue-100 mb-8">
+                            Semua Istilah Pelajaran SMP Dijelaskan Dengan Bahasa yang Mudah Dipahami. Cocok untuk siswa SMP Negeri, SMP Islam, dan Madrasah Tsanawiyah (MTs).
+                        </p>
+                        
+                        <!-- Search Bar -->
+                        <div class="relative">
+                            <div class="relative">
+                                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                <input 
+                                    type="text" 
+                                    id="hero-search" 
+                                    placeholder="Cari istilah... (mis: Pecahan, Fotosintesis, Demokrasi, Tenses, Zakat, Algoritma)"
+                                    class="w-full pl-14 pr-32 py-5 rounded-2xl text-gray-800 text-lg shadow-2xl border-0 focus:ring-4 focus:ring-blue-300"
+                                    oninput="realtimeSearch(this.value)"
+                                >
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2 flex gap-2">
+                                    <button onclick="startVoiceSearch()" class="p-3 rounded-xl bg-gray-100 hover:bg-gray-200 transition" title="Voice Search">
+                                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                                    </button>
+                                    <button onclick="document.getElementById('hero-search').value=''; navigate('glosarium')" class="px-5 py-3 rounded-xl gradient-primary text-white font-semibold hover:shadow-lg transition">
+                                        Cari
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Search Results Dropdown -->
+                            <div id="search-dropdown" class="absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-h-96 overflow-y-auto hide z-10"></div>
+                        </div>
+
+                        <!-- Popular Tags -->
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="text-blue-100 text-sm">Pencarian populer:</span>
+                            <button onclick="quickSearch('Fotosintesis')" class="px-3 py-1 rounded-full glass text-sm hover:bg-white/20 transition">Fotosintesis</button>
+                            <button onclick="quickSearch('Pecahan')" class="px-3 py-1 rounded-full glass text-sm hover:bg-white/20 transition">Pecahan</button>
+                            <button onclick="quickSearch('Demokrasi')" class="px-3 py-1 rounded-full glass text-sm hover:bg-white/20 transition">Demokrasi</button>
+                            <button onclick="quickSearch('Zakat')" class="px-3 py-1 rounded-full glass text-sm hover:bg-white/20 transition">Zakat</button>
+                            <button onclick="quickSearch('Algoritma')" class="px-3 py-1 rounded-full glass text-sm hover:bg-white/20 transition">Algoritma</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <span class="text-green-500 text-sm font-semibold">+12%</span>
+                    </div>
+                    <p class="text-3xl font-bold" id="stat-total-terms">0</p>
+                    <p class="text-sm text-gray-500 dark:text-slate-400">Total Istilah</p>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                        </div>
+                        <span class="text-green-500 text-sm font-semibold">25 Mapel</span>
+                    </div>
+                    <p class="text-3xl font-bold">25+</p>
+                    <p class="text-sm text-gray-500 dark:text-slate-400">Mata Pelajaran</p>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <span class="text-green-500 text-sm font-semibold">Live</span>
+                    </div>
+                    <p class="text-3xl font-bold" id="stat-searches">0</p>
+                    <p class="text-sm text-gray-500 dark:text-slate-400">Total Pencarian</p>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <span class="text-green-500 text-sm font-semibold">Aktif</span>
+                    </div>
+                    <p class="text-3xl font-bold" id="stat-active">0</p>
+                    <p class="text-sm text-gray-500 dark:text-slate-400">Istilah Aktif</p>
+                </div>
+            </section>
+
+            <!-- Categories Grid -->
+            <section class="mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Kategori Pelajaran</h2>
+                    <button onclick="navigate('pelajaran')" class="text-blue-600 dark:text-blue-400 font-semibold text-sm hover:underline">Lihat Semua →</button>
+                </div>
+                <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+            </section>
+
+            <!-- Popular Terms -->
+            <section class="mb-8">
+                <h2 class="text-2xl font-bold mb-6">Istilah Populer 🔥</h2>
+                <div id="popular-terms" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="mb-8">
+                <h2 class="text-2xl font-bold mb-6">Fitur Belajar Cerdas 📚</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="navigate('quiz')" class="card rounded-2xl p-6 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Quiz Generator</h3>
+                        <p class="text-sm text-gray-500 dark:text-slate-400">Latihan soal otomatis dari istilah glosarium</p>
+                    </div>
+                    <div onclick="navigate('flashcard')" class="card rounded-2xl p-6 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Flashcard</h3>
+                        <p class="text-sm text-gray-500 dark:text-slate-400">Mode belajar cepat dengan kartu interaktif</p>
+                    </div>
+                    <div onclick="navigate('catatan')" class="card rounded-2xl p-6 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Catatan Siswa</h3>
+                        <p class="text-sm text-gray-500 dark:text-slate-400">Tambah catatan pribadi untuk setiap istilah</p>
+                    </div>
+                    <div onclick="navigate('analytics')" class="card rounded-2xl p-6 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Analytics</h3>
+                        <p class="text-sm text-gray-500 dark:text-slate-400">Pantau tren dan statistik belajar</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Smart Search Info -->
+            <section class="card rounded-2xl p-8 mb-8 bg-gradient-to-br from-blue-50 to-green-50 dark:from-slate-800 dark:to-slate-800">
+                <div class="flex flex-col md:flex-row items-start gap-6">
+                    <div class="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center flex-shrink-0">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold mb-2">AI Smart Search</h3>
+                        <p class="text-gray-600 dark:text-slate-400 mb-4">Pencarian cerdas dengan auto-suggestion, typo correction, dan synonym search. Cukup ketik "Fotosintesis" dan dapatkan penjelasan lengkap secara real-time.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                Typo Correction
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                Auto Suggestion
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                Voice Search
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- GLOSARIUM PAGE -->
+        <div id="page-glosarium" class="page hide">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                <div>
+                    <h2 class="text-3xl font-bold">Glosarium Lengkap</h2>
+                    <p class="text-gray-500 dark:text-slate-400 mt-1">Jelajahi semua istilah pelajaran SMP</p>
+                </div>
+                <div class="flex gap-2 w-full md:w-auto">
+                    <input type="text" id="glosarium-search" placeholder="Cari istilah..." class="input-field flex-1 px-4 py-3 rounded-xl" oninput="filterGlosarium()">
+                    <select id="glosarium-sort" class="input-field px-4 py-3 rounded-xl" onchange="filterGlosarium()">
+                        <option value="az">A-Z</option>
+                        <option value="za">Z-A</option>
+                        <option value="new">Terbaru</option>
+                        <option value="popular">Populer</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <select id="filter-mapel" class="input-field px-4 py-2 rounded-lg text-sm" onchange="filterGlosarium()">
+                    <option value="">Semua Mapel</option>
+                </select>
+                <select id="filter-kelas" class="input-field px-4 py-2 rounded-lg text-sm" onchange="filterGlosarium()">
+                    <option value="">Semua Kelas</option>
+                    <option value="7">Kelas 7</option>
+                    <option value="8">Kelas 8</option>
+                    <option value="9">Kelas 9</option>
+                </select>
+                <select id="filter-level" class="input-field px-4 py-2 rounded-lg text-sm" onchange="filterGlosarium()">
+                    <option value="">Semua Level</option>
+                    <option value="Mudah">Mudah</option>
+                    <option value="Sedang">Sedang</option>
+                    <option value="Sulit">Sulit</option>
+                    <option value="Sangat Sulit">Sangat Sulit</option>
+                </select>
+                <select id="filter-status" class="input-field px-4 py-2 rounded-lg text-sm" onchange="filterGlosarium()">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Review">Review</option>
+                </select>
+            </div>
+
+            <div id="glosarium-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="glosarium-empty" class="hide text-center py-16">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Tidak ada hasil</h3>
+                <p class="text-gray-500 dark:text-slate-400">Coba kata kunci atau filter lain</p>
+            </div>
+        </div>
+
+        <!-- PELAJARAN PAGE -->
+        <div id="page-pelajaran" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Mata Pelajaran</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Pilih mata pelajaran untuk melihat istilah</p>
+            </div>
+            <div id="pelajaran-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TERM DETAIL PAGE -->
+        <div id="page-term-detail" class="page hide">
+            <button onclick="navigate('glosarium')" class="flex items-center gap-2 text-blue-600 dark:text-blue-400 mb-6 hover:underline">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali
+            </button>
+            <div id="term-detail-content"></div>
+        </div>
+
+        <!-- QUIZ PAGE -->
+        <div id="page-quiz" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Quiz Generator 📝</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Latihan soal otomatis dari glosarium</p>
+            </div>
+            <div id="quiz-setup" class="card rounded-2xl p-8 max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold mb-4">Pengaturan Quiz</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Mata Pelajaran</label>
+                        <select id="quiz-mapel" class="input-field w-full px-4 py-3 rounded-xl">
+                            <option value="">Semua Mapel</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tipe Soal</label>
+                        <select id="quiz-type" class="input-field w-full px-4 py-3 rounded-xl">
+                            <option value="pg">Pilihan Ganda</option>
+                            <option value="bs">Benar / Salah</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Jumlah Soal</label>
+                        <input type="number" id="quiz-count" value="10" min="5" max="30" class="input-field w-full px-4 py-3 rounded-xl">
+                    </div>
+                    <button onclick="startQuiz()" class="w-full py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition">
+                        Mulai Quiz
+                    </button>
+                </div>
+            </div>
+            <div id="quiz-active" class="hide max-w-3xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm text-gray-500 dark:text-slate-400">Soal</span>
+                        <span class="text-2xl font-bold"><span id="quiz-current">1</span>/<span id="quiz-total">10</span></span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm text-gray-500 dark:text-slate-400">Skor</span>
+                        <span class="text-2xl font-bold text-green-600" id="quiz-score">0</span>
+                    </div>
+                </div>
+                <div class="progress-bar mb-6">
+                    <div id="quiz-progress" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div id="quiz-question" class="card rounded-2xl p-8 mb-4"></div>
+                <div id="quiz-options" class="space-y-3 mb-6"></div>
+                <div class="flex justify-between">
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition hide">Selanjutnya →</button>
+                </div>
+            </div>
+            <div id="quiz-result" class="hide max-w-2xl mx-auto card rounded-2xl p-8 text-center">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center">
+                    <span id="quiz-result-emoji" class="text-5xl">🎉</span>
+                </div>
+                <h3 class="text-3xl font-bold mb-2">Quiz Selesai!</h3>
+                <p class="text-gray-500 dark:text-slate-400 mb-4">Kamu menjawab dengan benar</p>
+                <p class="text-6xl font-bold mb-6 gradient-primary bg-clip-text text-transparent"><span id="quiz-final-score">0</span>/<span id="quiz-final-total">10</span></p>
+                <div class="flex gap-3 justify-center">
+                    <button onclick="navigate('quiz')" class="px-6 py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition">Quiz Lagi</button>
+                    <button onclick="navigate('home')" class="px-6 py-3 rounded-xl border border-gray-300 dark:border-slate-700 font-bold hover:bg-gray-50 dark:hover:bg-slate-800 transition">Beranda</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FLASHCARD PAGE -->
+        <div id="page-flashcard" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Flashcard 🎴</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Mode belajar cepat dengan kartu interaktif</p>
+            </div>
+            <div id="flashcard-setup" class="card rounded-2xl p-8 max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold mb-4">Pilih Deck</h3>
+                <div id="flashcard-decks" class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4"></div>
+                <button onclick="startFlashcard()" class="w-full py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition">Mulai Belajar</button>
+            </div>
+            <div id="flashcard-active" class="hide max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-sm text-gray-500 dark:text-slate-400">Kartu <span id="fc-current">1</span>/<span id="fc-total">10</span></span>
+                    <div class="flex gap-2">
+                        <button onclick="flipCard()" class="px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-700 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-slate-800 transition">Flip</button>
+                        <button onclick="nextCard()" class="px-4 py-2 rounded-lg gradient-primary text-white text-sm font-semibold hover:shadow-lg transition">Lewati →</button>
+                    </div>
+                </div>
+                <div class="progress-bar mb-6">
+                    <div id="fc-progress" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="flashcard h-96 cursor-pointer" onclick="flipCard()" id="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front gradient-primary text-white shadow-2xl">
+                            <div>
+                                <p class="text-sm opacity-80 mb-2">Istilah</p>
+                                <h3 class="text-3xl font-bold" id="fc-term">Klik untuk flip</h3>
+                            </div>
+                        </div>
+                        <div class="flashcard-back bg-white dark:bg-slate-800 shadow-2xl border border-gray-200 dark:border-slate-700">
+                            <div>
+                                <p class="text-sm text-gray-500 dark:text-slate-400 mb-2">Definisi</p>
+                                <p class="text-lg font-medium" id="fc-def">Klik untuk flip</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAVORIT PAGE -->
+        <div id="page-favorit" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Istilah Favorit ❤️</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Istilah yang kamu simpan</p>
+            </div>
+            <div id="favorit-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="favorit-empty" class="hide text-center py-16">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Belum ada favorit</h3>
+                <p class="text-gray-500 dark:text-slate-400 mb-4">Simpan istilah favoritmu untuk akses cepat</p>
+                <button onclick="navigate('glosarium')" class="px-6 py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition">Jelajahi Glosarium</button>
+            </div>
+        </div>
+
+        <!-- BOOKMARK PAGE -->
+        <div id="page-bookmark" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Bookmark 🔖</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Istilah yang kamu bookmark</p>
+            </div>
+            <div id="bookmark-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="bookmark-empty" class="hide text-center py-16">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Belum ada bookmark</h3>
+                <p class="text-gray-500 dark:text-slate-400 mb-4">Bookmark istilah penting untuk dibaca nanti</p>
+                <button onclick="navigate('glosarium')" class="px-6 py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition">Jelajahi Glosarium</button>
+            </div>
+        </div>
+
+        <!-- RIWAYAT PAGE -->
+        <div id="page-riwayat" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Riwayat Pencarian 📜</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Histori pencarian istilah</p>
+            </div>
+            <div class="card rounded-2xl p-4 mb-4">
+                <button onclick="clearHistory()" class="px-4 py-2 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 font-semibold text-sm hover:bg-red-200 dark:hover:bg-red-900/50 transition">Hapus Semua Riwayat</button>
+            </div>
+            <div id="riwayat-list" class="space-y-2"></div>
+            <div id="riwayat-empty" class="hide text-center py-16">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Belum ada riwayat</h3>
+                <p class="text-gray-500 dark:text-slate-400">Mulai cari istilah untuk melihat riwayat</p>
+            </div>
+        </div>
+
+        <!-- CATATAN PAGE -->
+        <div id="page-catatan" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Catatan Siswa 📝</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Catatan pribadi untuk setiap istilah</p>
+            </div>
+            <div id="catatan-list" class="space-y-3"></div>
+            <div id="catatan-empty" class="hide text-center py-16">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Belum ada catatan</h3>
+                <p class="text-gray-500 dark:text-slate-400">Buka detail istilah untuk menambah catatan</p>
+            </div>
+        </div>
+
+        <!-- ANALYTICS PAGE -->
+        <div id="page-analytics" class="page hide">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold">Analytics 📊</h2>
+                <p class="text-gray-500 dark:text-slate-400 mt-1">Statistik dan tren belajar</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="card rounded-2xl p-6">
+                    <h3 class="font-bold mb-4">Istilah per Mata Pelajaran</h3>
+                    <canvas id="chart-mapel" height="250"></canvas>
+                </div>
+                <div class="card rounded-2xl p-6">
+                    <h3 class="font-bold mb-4">Tren Pencarian (7 Hari)</h3>
+                    <canvas id="chart-trend" height="250"></canvas>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card rounded-2xl p-6">
+                    <h3 class="font-bold mb-4">Top 5 Istilah Populer</h3>
+                    <div id="analytics-popular" class="space-y-3"></div>
+                </div>
+                <div class="card rounded-2xl p-6">
+                    <h3 class="font-bold mb-4">Distribusi Level Kesulitan</h3>
+                    <canvas id="chart-difficulty" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="page-admin" class="page hide">
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Sidebar -->
+                <aside class="w-full md:w-64 flex-shrink-0">
+                    <div class="card rounded-2xl p-4 sticky top-24">
+                        <div class="flex items-center gap-3 mb-6 pb-6 border-b border-gray-200 dark:border-slate-700">
+                            <div class="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center text-white font-bold">AD</div>
+                            <div>
+                                <p class="font-bold">Admin Panel</p>
+                                <p class="text-xs text-gray-500 dark:text-slate-400">Editor Glosarium</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="sidebar-link active" onclick="adminTab('dashboard')" data-tab="dashboard">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                                Dashboard
+                            </div>
+                            <div class="sidebar-link" onclick="adminTab('manage')" data-tab="manage">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Kelola Istilah
+                            </div>
+                            <div class="sidebar-link" onclick="adminTab('add')" data-tab="add">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Tambah Istilah
+                            </div>
+                            <div class="sidebar-link" onclick="adminTab('import')" data-tab="import">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                Import Data
+                            </div>
+                            <div class="sidebar-link" onclick="adminTab('export')" data-tab="export">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Export Data
+                            </div>
+                            <div class="sidebar-link" onclick="adminTab('review')" data-tab="review">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Sistem Review
+                            </div>
+                            <div class="sidebar-link" onclick="adminTab('settings')" data-tab="settings">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                Pengaturan
+                            </div>
+                            <div class="sidebar-link text-red-500" onclick="logoutAdmin()">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                                Logout
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Admin Content -->
+                <div class="flex-1 min-w-0">
+                    <!-- Dashboard Tab -->
+                    <div id="admin-tab-dashboard" class="admin-tab">
+                        <h2 class="text-2xl font-bold mb-6">Dashboard Admin</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="stat-card">
+                                <p class="text-sm text-gray-500 dark:text-slate-400 mb-1">Total Istilah</p>
+                                <p class="text-3xl font-bold" id="admin-stat-total">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <p class="text-sm text-gray-500 dark:text-slate-400 mb-1">Mata Pelajaran</p>
+                                <p class="text-3xl font-bold">25</p>
+                            </div>
+                            <div class="stat-card">
+                                <p class="text-sm text-gray-500 dark:text-slate-400 mb-1">Istilah Aktif</p>
+                                <p class="text-3xl font-bold text-green-600" id="admin-stat-active">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <p class="text-sm text-gray-500 dark:text-slate-400 mb-1">Total Pencarian</p>
+                                <p class="text-3xl font-bold text-blue-600" id="admin-stat-search">0</p>
+                            </div>
+                        </div>
+                        <div class="card rounded-2xl p-6 mb-6">
+                            <h3 class="font-bold mb-4">Istilah Populer</h3>
+                            <div id="admin-popular-list" class="space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Tab -->
+                    <div id="admin-tab-manage" class="admin-tab hide">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold">Kelola Istilah</h2>
+                            <button onclick="adminTab('add')" class="px-4 py-2 rounded-lg gradient-primary text-white font-semibold text-sm hover:shadow-lg transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Tambah
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <input type="text" id="admin-search" placeholder="Cari istilah..." class="input-field flex-1 px-4 py-2 rounded-lg text-sm" oninput="renderAdminTable()">
+                            <select id="admin-filter-mapel" class="input-field px-4 py-2 rounded-lg text-sm" onchange="renderAdminTable()">
+                                <option value="">Semua Mapel</option>
+                            </select>
+                            <select id="admin-filter-status" class="input-field px-4 py-2 rounded-lg text-sm" onchange="renderAdminTable()">
+                                <option value="">Semua Status</option>
+                                <option value="Aktif">Aktif</option>
+                                <option value="Draft">Draft</option>
+                                <option value="Review">Review</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2 mb-4">
+                            <button onclick="bulkAction('delete')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 text-sm font-semibold hover:bg-red-200 dark:hover:bg-red-900/50 transition">Hapus Massal</button>
+                            <button onclick="bulkAction('active')" class="px-3 py-1.5 rounded-lg bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400 text-sm font-semibold hover:bg-green-200 dark:hover:bg-green-900/50 transition">Aktifkan Massal</button>
+                            <button onclick="selectAllAdmin()" class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 text-sm font-semibold hover:bg-blue-200 dark:hover:bg-blue-900/50 transition">Pilih Semua</button>
+                        </div>
+                        <div class="card rounded-2xl overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50 dark:bg-slate-800">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left"><input type="checkbox" id="admin-select-all" onchange="toggleSelectAll(this)"></th>
+                                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Istilah</th>
+                                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Mapel</th>
+                                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Level</th>
+                                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Status</th>
+                                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-table-body" class="divide-y divide-gray-200 dark:divide-slate-700"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add/Edit Tab -->
+                    <div id="admin-tab-add" class="admin-tab hide">
+                        <h2 class="text-2xl font-bold mb-6" id="form-title">Tambah Istilah Baru</h2>
+                        <form id="term-form" onsubmit="saveTerm(event)" class="card rounded-2xl p-6 space-y-4">
+                            <input type="hidden" id="term-id">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Kategori</label>
+                                    <input type="text" id="term-kategori" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="Mis: Sains">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Mata Pelajaran</label>
+                                    <select id="term-mapel" required class="input-field w-full px-4 py-2 rounded-lg">
+                                        <option value="">Pilih Mapel</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Bab</label>
+                                    <input type="text" id="term-bab" class="input-field w-full px-4 py-2 rounded-lg" placeholder="Mis: Bab 1">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Sub Bab</label>
+                                    <input type="text" id="term-subbab" class="input-field w-full px-4 py-2 rounded-lg" placeholder="Mis: Sub Bab 1">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Istilah</label>
+                                <input type="text" id="term-istilah" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="Mis: Fotosintesis">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Definisi Formal</label>
+                                <textarea id="term-definisi" required class="input-field w-full px-4 py-2 rounded-lg" rows="3" placeholder="Definisi formal istilah"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Penjelasan Mudah</label>
+                                <textarea id="term-mudah" required class="input-field w-full px-4 py-2 rounded-lg" rows="3" placeholder="Penjelasan sederhana untuk siswa"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Contoh Kehidupan Nyata</label>
+                                <textarea id="term-contoh" class="input-field w-full px-4 py-2 rounded-lg" rows="2" placeholder="Contoh dalam kehidupan sehari-hari"></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Contoh Soal</label>
+                                    <textarea id="term-soal" class="input-field w-full px-4 py-2 rounded-lg" rows="2" placeholder="Contoh soal"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Pembahasan / Jawaban</label>
+                                    <textarea id="term-jawaban" class="input-field w-full px-4 py-2 rounded-lg" rows="2" placeholder="Pembahasan jawaban"></textarea>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Link Video YouTube</label>
+                                    <input type="url" id="term-video" class="input-field w-full px-4 py-2 rounded-lg" placeholder="https://youtube.com/watch?v=...">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">URL Gambar Ilustrasi</label>
+                                    <input type="url" id="term-gambar" class="input-field w-full px-4 py-2 rounded-lg" placeholder="https://...">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Level Kesulitan</label>
+                                    <select id="term-level" class="input-field w-full px-4 py-2 rounded-lg">
+                                        <option value="Mudah">Mudah</option>
+                                        <option value="Sedang">Sedang</option>
+                                        <option value="Sulit">Sulit</option>
+                                        <option value="Sangat Sulit">Sangat Sulit</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Kelas</label>
+                                    <select id="term-kelas" class="input-field w-full px-4 py-2 rounded-lg">
+                                        <option value="SMP">Semua SMP</option>
+                                        <option value="MTs">Semua MTs</option>
+                                        <option value="7">Kelas 7</option>
+                                        <option value="8">Kelas 8</option>
+                                        <option value="9">Kelas 9</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Status</label>
+                                    <select id="term-status" class="input-field w-full px-4 py-2 rounded-lg">
+                                        <option value="Aktif">Aktif</option>
+                                        <option value="Draft">Draft</option>
+                                        <option value="Review">Review</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Tag (pisahkan dengan koma)</label>
+                                <input type="text" id="term-tag" class="input-field w-full px-4 py-2 rounded-lg" placeholder="Mis: sains, tumbuhan, energi">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Referensi</label>
+                                <input type="text" id="term-referensi" class="input-field w-full px-4 py-2 rounded-lg" placeholder="Sumber referensi">
+                            </div>
+                            <div class="flex gap-3 pt-4">
+                                <button type="submit" class="px-6 py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition">Simpan</button>
+                                <button type="button" onclick="resetForm(); adminTab('manage')" class="px-6 py-3 rounded-xl border border-gray-300 dark:border-slate-700 font-bold hover:bg-gray-50 dark:hover:bg-slate-800 transition">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Import Tab -->
+                    <div id="admin-tab-import" class="admin-tab hide">
+                        <h2 class="text-2xl font-bold mb-6">Import Data</h2>
+                        <div class="card rounded-2xl p-6 mb-4">
+                            <h3 class="font-bold mb-4">Import dari File</h3>
+                            <div class="border-2 border-dashed border-gray-300 dark:border-slate-700 rounded-xl p-8 text-center mb-4">
+                                <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                <p class="text-gray-500 dark:text-slate-400 mb-2">Drag & drop file atau klik untuk pilih</p>
+                                <p class="text-xs text-gray-400">Mendukung: CSV, JSON, TXT, XML</p>
+                                <input type="file" id="import-file" class="hidden" accept=".csv,.json,.txt,.xml" onchange="handleImport(event)">
+                                <button onclick="document.getElementById('import-file').click()" class="mt-4 px-4 py-2 rounded-lg gradient-primary text-white font-semibold text-sm hover:shadow-lg transition">Pilih File</button>
+                            </div>
+                            <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 text-sm">
+                                <p class="font-semibold mb-2">Format JSON yang didukung:</p>
+                                <pre class="text-xs overflow-x-auto">[
+  {
+    "istilah": "Fotosintesis",
+    "mapel": "IPA",
+    "definisi": "Proses tumbuhan membuat makanan",
+    "mudah": "Tumbuhan memasak dengan sinar matahari",
+    "level": "Mudah",
+    "status": "Aktif"
+  }
+]</pre>
+                            </div>
+                        </div>
+                        <div class="card rounded-2xl p-6">
+                            <h3 class="font-bold mb-2">Import Cepat (Paste JSON)</h3>
+                            <textarea id="import-text" class="input-field w-full px-4 py-2 rounded-lg mb-3" rows="6" placeholder='[{"istilah":"Contoh","mapel":"IPA","definisi":"...","mudah":"...","level":"Mudah","status":"Aktif"}]'></textarea>
+                            <button onclick="importFromText()" class="px-4 py-2 rounded-lg gradient-primary text-white font-semibold text-sm hover:shadow-lg transition">Import Data</button>
+                        </div>
+                    </div>
+
+                    <!-- Export Tab -->
+                    <div id="admin-tab-export" class="admin-tab hide">
+                        <h2 class="text-2xl font-bold mb-6">Export Data</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <button onclick="exportData('json')" class="card rounded-2xl p-6 text-center hover:shadow-lg transition">
+                                <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
+                                    <span class="text-2xl font-bold text-yellow-600">{ }</span>
+                                </div>
+                                <h3 class="font-bold">JSON</h3>
+                                <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">Untuk import ulang</p>
+                            </button>
+                            <button onclick="exportData('csv')" class="card rounded-2xl p-6 text-center hover:shadow-lg transition">
+                                <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                                    <span class="text-2xl font-bold text-green-600">CSV</span>
+                                </div>
+                                <h3 class="font-bold">CSV</h3>
+                                <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">Untuk Excel/Sheets</p>
+                            </button>
+                            <button onclick="exportData('txt')" class="card rounded-2xl p-6 text-center hover:shadow-lg transition">
+                                <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                                    <span class="text-2xl font-bold text-blue-600">TXT</span>
+                                </div>
+                                <h3 class="font-bold">TXT</h3>
+                                <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">Plain text</p>
+                            </button>
+                            <button onclick="window.print()" class="card rounded-2xl p-6 text-center hover:shadow-lg transition">
+                                <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                                    <svg class="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                </div>
+                                <h3 class="font-bold">Print</h3>
+                                <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">Cetak / PDF</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Review Tab -->
+                    <div id="admin-tab-review" class="admin-tab hide">
+                        <h2 class="text-2xl font-bold mb-6">Sistem Review</h2>
+                        <div id="review-list" class="space-y-3"></div>
+                        <div id="review-empty" class="hide text-center py-16">
+                            <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+                                <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Tidak ada yang perlu direview</h3>
+                            <p class="text-gray-500 dark:text-slate-400">Semua istilah sudah ditinjau</p>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="admin-tab-settings" class="admin-tab hide">
+                        <h2 class="text-2xl font-bold mb-6">Pengaturan</h2>
+                        <div class="card rounded-2xl p-6 mb-4">
+                            <h3 class="font-bold mb-4">Ubah Password Admin</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Password Lama</label>
+                                    <input type="password" id="old-pass" class="input-field w-full px-4 py-2 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1">Password Baru</label>
+                                    <input type="password" id="new-pass" class="input-field w-full px-4 py-2 rounded-lg">
+                                </div>
+                                <button onclick="changePassword()" class="px-4 py-2 rounded-lg gradient-primary text-white font-semibold text-sm hover:shadow-lg transition">Ubah Password</button>
+                            </div>
+                        </div>
+                        <div class="card rounded-2xl p-6 mb-4">
+                            <h3 class="font-bold mb-4">Backup & Restore</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="backupData()" class="px-4 py-2 rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 font-semibold text-sm hover:bg-blue-200 dark:hover:bg-blue-900/50 transition">Backup Data</button>
+                                <button onclick="restoreData()" class="px-4 py-2 rounded-lg bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400 font-semibold text-sm hover:bg-green-200 dark:hover:bg-green-900/50 transition">Restore Data</button>
+                                <button onclick="resetData()" class="px-4 py-2 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 font-semibold text-sm hover:bg-red-200 dark:hover:bg-red-900/50 transition">Reset ke Data Awal</button>
+                            </div>
+                        </div>
+                        <div class="card rounded-2xl p-6">
+                            <h3 class="font-bold mb-4">Audit Log</h3>
+                            <div id="audit-log" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Term Detail Modal -->
+    <div id="term-modal" class="fixed inset-0 z-50 hide modal-overlay">
+        <div class="absolute inset-0 bg-black/50" onclick="closeTermModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="modal-content card rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" id="term-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hide modal-overlay">
+        <div class="absolute inset-0 bg-black/50" onclick="closeAdminLogin()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="modal-content card rounded-2xl max-w-md w-full p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl gradient-primary flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold">Admin Login</h2>
+                    <p class="text-sm text-gray-500 dark:text-slate-400 mt-1">Masukkan password admin</p>
+                </div>
+                <form onsubmit="loginAdmin(event)">
+                    <input type="password" id="admin-password" class="input-field w-full px-4 py-3 rounded-xl mb-4 text-center text-lg tracking-widest" placeholder="••••••" autofocus>
+                    <button type="submit" class="w-full py-3 rounded-xl gradient-primary text-white font-bold hover:shadow-lg transition">Login</button>
+                </form>
+                <p class="text-xs text-center text-gray-400 mt-4">Password awal: 880088<br>Atau tekan Ctrl+Shift+A</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="note-modal" class="fixed inset-0 z-50 hide modal-overlay">
+        <div class="absolute inset-0 bg-black/50" onclick="closeNoteModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="modal-content card rounded-2xl max-w-md w-full p-6">
+                <h3 class="text-xl font-bold mb-4">Tambah Catatan</h3>
+                <input type="hidden" id="note-term-id">
+                <textarea id="note-text" class="input-field w-full px-4 py-2 rounded-lg mb-4" rows="5" placeholder="Tulis catatan pribadi..."></textarea>
+                <div class="flex gap-3">
+                    <button onclick="saveNote()" class="flex-1 py-2 rounded-lg gradient-primary text-white font-semibold hover:shadow-lg transition">Simpan</button>
+                    <button onclick="closeNoteModal()" class="flex-1 py-2 rounded-lg border border-gray-300 dark:border-slate-700 font-semibold hover:bg-gray-50 dark:hover:bg-slate-800 transition">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+    <!-- Footer -->
+    <footer class="mt-16 py-12 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center text-white font-bold">GN</div>
+                        <h3 class="font-bold">Glosarium Nusantara</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-slate-400">Pusat istilah pelajaran SMP Indonesia yang lengkap dan mudah dipahami.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">Mata Pelajaran</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-slate-400">
+                        <li>Matematika, IPA, IPS</li>
+                        <li>Bahasa Indonesia & Inggris</li>
+                        <li>PAI, Fikih, Akidah Akhlak</li>
+                        <li>Informatika, Prakarya</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">Fitur</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-slate-400">
+                        <li>Pencarian Real-time</li>
+                        <li>Quiz Generator</li>
+                        <li>Flashcard Interaktif</li>
+                        <li>Catatan Siswa</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">Cocok Untuk</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-slate-400">
+                        <li>Siswa SMP Negeri & Islam</li>
+                        <li>Madrasah Tsanawiyah (MTs)</li>
+                        <li>Guru & Mentor</li>
+                        <li>Orang Tua & Tutor Privat</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-200 dark:border-slate-800 text-center text-sm text-gray-500 dark:text-slate-400">
+                <p>© 2026 Glosarium Pelajar Nusantara. Modern Education 2026. Dibuat untuk pendidikan Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== DATA INITIALIZATION ==========
+        const SUBJECTS = [
+            'Matematika', 'IPA', 'Biologi', 'Fisika', 'Kimia Dasar', 'IPS', 'Sejarah', 'Geografi', 
+            'Ekonomi', 'Sosiologi Dasar', 'Bahasa Indonesia', 'Bahasa Inggris', 'Bahasa Arab', 
+            'Bahasa Jawa', 'Informatika', 'Prakarya', 'Seni Budaya', 'PJOK', 'Pendidikan Agama Islam', 
+            'Akidah Akhlak', 'Fikih', 'Al-Quran Hadits', 'SKI', 'PPKn', 'Literasi Digital', 
+            'Kewirausahaan Dasar', 'Pendidikan Lingkungan'
+        ];
+
+        const SAMPLE_TERMS = [
+            { kategori: 'Matematika', mapel: 'Matematika', bab: 'Bilangan', subbab: 'Pecahan', istilah: 'Pecahan', definisi: 'Bilangan yang menyatakan bagian dari suatu keseluruhan, ditulis dalam bentuk a/b di mana a adalah pembilang dan b adalah penyebut.', mudah: 'Bayangkan kamu punya satu kue dan memotongnya menjadi beberapa bagian sama. Satu potong itu disebut pecahan.', contoh: 'Jika kamu membagi 1 pizza menjadi 8 potong sama besar dan mengambil 3 potong, berarti kamu mengambil 3/8 bagian pizza.', soal: 'Hitunglah 1/2 + 1/4 = ?', jawaban: '1/2 + 1/4 = 2/4 + 1/4 = 3/4', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'bilangan, pecahan, matematika', referensi: 'Buku Matematika Kelas 7 Kurikulum Merdeka', gambar: '', video: '' },
+            { kategori: 'Sains', mapel: 'IPA', bab: 'Makhluk Hidup', subbab: 'Tumbuhan', istilah: 'Fotosintesis', definisi: 'Proses tumbuhan membuat makanan sendiri menggunakan cahaya matahari, air, dan karbondioksida untuk menghasilkan glukosa dan oksigen.', mudah: 'Bayangkan tumbuhan seperti dapur hidup yang memasak makanan menggunakan sinar matahari sebagai api, air sebagai bahan utama, dan udara sebagai bumbunya.', contoh: 'Pohon mangga di halaman melakukan fotosintesis setiap hari. Daunnya menangkap sinar matahari, akarnya menyerap air, lalu menghasilkan makanan untuk tumbuh dan buah yang manis.', soal: 'Apa yang dihasilkan oleh proses fotosintesis?', jawaban: 'Glukosa (gula/makanan) dan Oksigen', level: 'Mudah', kelas: '8', status: 'Aktif', tag: 'tumbuhan, energi, cahaya', referensi: 'Buku IPA Kelas 8 Bab Fotosintesis', gambar: '', video: 'https://youtube.com/watch?v=fake1' },
+            { kategori: 'Sains', mapel: 'Biologi', bab: 'Sel', subbab: 'Struktur Sel', istilah: 'Mitokondria', definisi: 'Organel sel yang berfungsi sebagai pusat energi seluler, tempat terjadinya respirasi seluler untuk menghasilkan ATP.', mudah: 'Mitokondria itu seperti pembangkit listrik mini di dalam sel. Tugasnya menghasilkan energi agar sel bisa beraktivitas.', contoh: 'Saat kamu berlari, ototmu butuh banyak energi. Mitokondria dalam sel ototmu bekerja keras menghasilkan energi agar kamu bisa terus berlari.', soal: 'Apa fungsi utama mitokondria?', jawaban: 'Menghasilkan energi (ATP) melalui respirasi seluler', level: 'Sedang', kelas: '8', status: 'Aktif', tag: 'sel, energi, organel', referensi: 'Buku Biologi SMP', gambar: '', video: '' },
+            { kategori: 'Sains', mapel: 'Fisika', bab: 'Gerak', subbab: 'Kecepatan', istilah: 'Kecepatan', definisi: 'Besaran vektor yang menyatakan kelajuan dan arah gerak suatu benda, dihitung sebagai perpindahan dibagi waktu.', mudah: 'Kecepatan adalah seberapa cepat kamu bergerak dan ke arah mana. Kalau kamu lari ke utara 10 meter per detik, itu kecepatanmu.', contoh: 'Saat kamu naik sepeda dan mengetahui kamu melaju 15 km/jam ke arah sekolah, itu kecepatanmu.', soal: 'Sebuah mobil menempuh jarak 120 km dalam 2 jam. Berapa kecepatannya?', jawaban: 'Kecepatan = Jarak / Waktu = 120 km / 2 jam = 60 km/jam', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'gerak, fisika, kecepatan', referensi: 'Buku Fisika SMP', gambar: '', video: '' },
+            { kategori: 'Sains', mapel: 'Kimia Dasar', bab: 'Materi', subbab: 'Zat', istilah: 'Asam', definisi: 'Zat yang dalam air melepaskan ion hidrogen (H+) dan memiliki pH kurang dari 7, bersifat masam dan dapat mengubah kertas lakmus biru menjadi merah.', mudah: 'Asam adalah zat yang rasanya masam (tapi jangan dicoba sembarangan!). Contohnya cuka dan jus lemon.', contoh: 'Saat kamu makan jeruk lemon, rasanya masam karena lemon mengandung asam sitrat. Cuka yang ibu gunakan untuk masak juga asam.', soal: 'Jika suatu zat memiliki pH 3, termasuk asam atau basa?', jawaban: 'Asam, karena pH kurang dari 7', level: 'Sedang', kelas: '9', status: 'Aktif', tag: 'kimia, zat, asam, pH', referensi: 'Buku Kimia Dasar SMP', gambar: '', video: '' },
+            { kategori: 'Sosial', mapel: 'PPKn', bab: 'Pancasila', subbab: 'Sila Keempat', istilah: 'Demokrasi', definisi: 'Sistem pemerintahan di mana kekuasaan tertinggi berada di tangan rakyat dan dijalankan oleh wakil rakyat yang dipilih melalui pemilihan umum.', mudah: 'Demokrasi artinya pemerintahan dari rakyat, oleh rakyat, untuk rakyat. Jadi rakyat yang memilih pemimpinnya.', contoh: 'Saat pemilihan ketua OSIS di sekolah, semua siswa ikut memilih. Itu contoh demokrasi di sekolah.', soal: 'Apa makna dari "kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan"?', jawaban: 'Maknanya adalah setiap keputusan harus melalui musyawarah untuk mencapai mufakat, mengutamakan kepentingan bersama di atas pribadi.', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'pemerintahan, rakyat, pemilihan', referensi: 'Buku PPKn SMP', gambar: '', video: '' },
+            { kategori: 'Sosial', mapel: 'Sejarah', bab: 'Sejarah Indonesia', subbab: 'Kemerdekaan', istilah: 'Proklamasi', definisi: 'Pernyataan kemerdekaan suatu bangsa secara terbuka dan resmi. Proklamasi Kemerdekaan Indonesia dibacakan pada 17 Agustus 1945 oleh Soekarno-Hatta.', mudah: 'Proklamasi adalah pengumuman besar bahwa Indonesia sudah merdeka dan bebas dari penjajah.', contoh: 'Setiap tahun pada 17 Agustus, kita merayakan hari Proklamasi Kemerdekaan Indonesia. Teks proklamasi dibacakan di Jalan Pegangsaan Timur No. 56 Jakarta.', soal: 'Kapan Proklamasi Kemerdekaan Indonesia dibacakan dan siapa yang membacanya?', jawaban: 'Pada 17 Agustus 1945 oleh Soekarno dan Hatta', level: 'Mudah', kelas: 'SMP', status: 'Aktif', tag: 'kemerdekaan, indonesia, sejarah', referensi: 'Buku Sejarah Indonesia', gambar: '', video: '' },
+            { kategori: 'Sosial', mapel: 'Geografi', bab: 'Peta', subbab: 'Skala', istilah: 'Skala Peta', definisi: 'Perbandingan jarak pada peta dengan jarak sebenarnya di permukaan bumi.', mudah: 'Skala peta itu seperti memberitahu "1 sentimeter di peta ini sama dengan 1 kilometer di dunia nyata".', contoh: 'Jika peta memiliki skala 1:100.000, berarti 1 cm di peta sama dengan 100.000 cm (1 km) di kehidupan nyata.', soal: 'Jika jarak kota A ke kota B pada peta berskala 1:500.000 adalah 4 cm, berapa jarak sebenarnya?', jawaban: 'Jarak sebenarnya = 4 cm × 500.000 = 2.000.000 cm = 20 km', level: 'Sedang', kelas: '8', status: 'Aktif', tag: 'peta, skala, geografi', referensi: 'Buku Geografi SMP', gambar: '', video: '' },
+            { kategori: 'Sosial', mapel: 'Ekonomi', bab: 'Kegiatan Ekonomi', subbab: 'Permintaan', istilah: 'Permintaan', definisi: 'Jumlah barang atau jasa yang diminta oleh konsumen pada berbagai tingkat harga dalam waktu tertentu.', mudah: 'Permintaan adalah berapa banyak orang mau membeli sesuatu di harga tertentu. Kalau harga murah, biasanya permintaan naik.', contoh: 'Saat harga es krim turun dari Rp5.000 ke Rp2.000, lebih banyak anak-anak yang mau beli. Itu artinya permintaan naik karena harga turun.', soal: 'Apa hukum permintaan?', jawaban: 'Hukum permintaan menyatakan bahwa jika harga naik, maka jumlah barang yang diminta turun, dan sebaliknya (dengan asumsi其他因素不变).', level: 'Sedang', kelas: '9', status: 'Aktif', tag: 'ekonomi, permintaan, harga', referensi: 'Buku Ekonomi SMP', gambar: '', video: '' },
+            { kategori: 'Bahasa', mapel: 'Bahasa Indonesia', bab: 'Kosakata', subbab: 'Sinonim', istilah: 'Sinonim', definisi: 'Kata yang memiliki makna yang sama atau hampir sama dengan kata lain.', mudah: 'Sinonim itu kata ganti yang maknanya mirip. Seperti "cantik" dan "indah".', contoh: 'Sinonim dari kata "pintar" adalah "cerdas". Sinonim dari "besar" adalah "raksasa" atau "agung".', soal: 'Sebutkan 3 sinonim dari kata "indah"!', jawaban: 'Cantik, elok, permai, menawan (pilih 3)', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'bahasa, kosakata, sinonim', referensi: 'KBBI Daring', gambar: '', video: '' },
+            { kategori: 'Bahasa', mapel: 'Bahasa Inggris', bab: 'Grammar', subbab: 'Tenses', istilah: 'Simple Present Tense', definisi: 'Tenses yang digunakan untuk menyatakan kebiasaan, fakta, atau kebenaran umum. Rumus: S + V1(s/es) + O.', mudah: 'Simple Present dipakai untuk menceritakan apa yang kamu lakukan setiap hari atau fakta. Contoh: "I eat rice every day".', contoh: "Saat kamu bercerita rutinitas: 'I go to school every morning' (Saya pergi ke sekolah setiap pagi). Itu Simple Present Tense.", soal: 'Ubah kalimat ini ke Simple Present: "She (read) a book every night."', jawaban: 'She reads a book every night. (tambahkan -s karena subjek "She")', level: 'Mudah', kelas: '8', status: 'Aktif', tag: 'english, tenses, grammar', referensi: 'English Grammar in Use', gambar: '', video: '' },
+            { kategori: 'Bahasa', mapel: 'Bahasa Arab', bab: 'Ibadah', subbab: 'Shalat', istilah: 'Shalat Jama', definisi: 'Menggabungkan dua shalat fardhu dalam satu waktu, seperti Zhuhur dengan Asar atau Maghrib dengan Isya.', mudah: 'Shalat Jama itu seperti mengerjakan PR dua pelajaran sekaligus dalam satu waktu. Zhuhur dan Asar dikerjakan bareng saat waktu Zhuhur.', contoh: 'Saat musafir (bepergian jauh), kita boleh menjama shalat Zhuhur dan Asar. Dikerjakan both di waktu Zhuhur atau both di waktu Asar.', soal: 'Sebutkan dua jenis shalat jama!', jawaban: 'Jama Taqdim (dikerjakan di waktu yang pertama) dan Jama Takhir (dikerjakan di waktu yang kedua)', level: 'Sedang', kelas: 'MTs', status: 'Aktif', tag: 'shalat, ibadah, fiqih', referensi: 'Buku Fikih MTs', gambar: '', video: '' },
+            { kategori: 'Agama', mapel: 'PAI', bab: 'Rukun Islam', subbab: 'Zakat', istilah: 'Zakat', definisi: 'Sejumlah harta yang wajib dikeluarkan oleh muslim yang memenuhi syarat untuk diberikan kepada golongan yang berhak menerimanya (8 asnaf).', mudah: 'Zakat itu seperti "pajak sosial" dalam Islam. Orang yang punya harta cukup wajib memberikan sebagian untuk membantu yang membutuhkan.', contoh: 'Setiap tahun, jika tabunganmu sudah cukup nisab (85 gram emas), kamu wajib zakat 2,5% untuk membantu fakir miskin.', soal: 'Berapa persen zakat mal (harta)?', jawaban: '2,5% dari total harta yang telah mencapai nisab dan haul', level: 'Mudah', kelas: 'MTs', status: 'Aktif', tag: 'zakat, ibadah, sosial', referensi: 'Buku PAI MTs', gambar: '', video: '' },
+            { kategori: 'Agama', mapel: 'Fikih', bab: 'Thaharah', subbab: 'Wudu', istilah: 'Wudu', definisi: 'Sucinya hadas kecil dengan menggunakan air suci (suci dan menyucikan) pada anggota badan tertentu dengan cara dan urutan tertentu.', mudah: 'Wudu itu cuci muka, tangan, kepala, dan kaki sebelum shalat. Supaya bersih dan suci.', contoh: 'Sebelum shalat Dhuhur berjamaah di sekolah, kamu berwudu dulu di musala. Itu membuat shalatmu sah.', soal: 'Sebutkan rukun wudu!', jawaban: '1. Niat, 2. Membasuh muka, 3. Membasuh kedua tangan sampai siku, 4. Mengusap sebagian kepala, 5. Membasuh kedua kaki sampai mata kaki, 6. Tertib (berurutan).', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'wudu, thaharah, bersuci', referensi: 'Buku Fikih Kelas 7', gambar: '', video: '' },
+            { kategori: 'Agama', mapel: 'Akidah Akhlak', bab: 'Akidah', subbab: 'Rukun Iman', istilah: 'Iman', definisi: 'Percaya dengan hati, diucapkan dengan lisan, dan diamalkan dengan perbuatan. Iman memiliki 6 rukun.', mudah: 'Iman itu percaya dalam hati, diucapkan mulut, dan dibuktikan dengan tindakan. Bukan cuma bilang "saya percaya".', contoh: 'Kamu percaya ada Allah (hati), kamu bilang "Aku bersaksi tiada Tuhan selain Allah" (mulut), dan kamu shalat (perbuatan). Itu iman.', soal: 'Sebutkan 6 Rukun Iman!', jawaban: '1. Iman kepada Allah, 2. Malaikat, 3. Kitab-kitab, 4. Rasul-rasul, 5. Hari Kiamat, 6. Qada dan Qadar', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'iman, akidah, keyakinan', referensi: 'Buku Akidah Akhlak MTs', gambar: '', video: '' },
+            { kategori: 'Teknologi', mapel: 'Informatika', bab: 'Algoritma', subbab: 'Dasar', istilah: 'Algoritma', definisi: 'Urutan langkah-langkah logis dan sistematis untuk menyelesaikan suatu masalah atau mencapai tujuan tertentu.', mudah: 'Algoritma itu seperti resep masakan. Ada urutan langkah yang harus diikuti agar masakannya jadi. Kalau urutannya salah, hasilnya bisa beda.', contoh: 'Resep membuat teh: 1) Didihkan air, 2) Masukkan teh ke gelas, 3) Tuang air panas, 4) Tambahkan gula, 5) Aduk. Itu algoritma!', soal: 'Apa perbedaan algoritma dan program?', jawaban: 'Algoritma adalah langkah logis penyelesaian masalah (konsep), sedangkan program adalah implementasi algoritma dalam bahasa pemrograman tertentu.', level: 'Sedang', kelas: '8', status: 'Aktif', tag: 'coding, algoritma, logika', referensi: 'Buku Informatika SMP', gambar: '', video: '' },
+            { kategori: 'Teknologi', mapel: 'Informatika', bab: 'Pemrograman', subbab: 'Variabel', istilah: 'Variabel', definisi: 'Wadah untuk menyimpan data atau nilai dalam program yang dapat berubah-ubah selama program berjalan.', mudah: 'Variabel itu seperti kotak yang diberi nama. Kamu bisa simpan angka atau teks di dalamnya, dan isinya bisa diganti kapan saja.', contoh: 'Di game, skor kamu disimpan di variabel "skor". Awalnya 0, lalu naik jadi 10, 20, 50 saat dapat poin.', soal: 'Jika variabel x = 5 dan y = 3, berapa hasil x + y?', jawaban: 'x + y = 5 + 3 = 8', level: 'Mudah', kelas: '8', status: 'Aktif', tag: 'coding, variabel, pemrograman', referensi: 'Buku Informatika', gambar: '', video: '' },
+            { kategori: 'Seni', mapel: 'Seni Budaya', bab: 'Musik', subbab: 'Notasi', istilah: 'Not Balok', definisi: 'Sistem penulisan musik menggunakan simbol-simbol nota yang diletakkan pada paranada atau staff berupa 5 garis paralel.', mudah: 'Not balok itu seperti "huruf" untuk musik. Ditulis di 5 garis, dan posisinya menentukan nada apa yang dimainkan.', contoh: 'Saat kamu main piano dan melihat buku lagu dengan simbol bulat berwarna hitam di 5 garis, itu not balok.', soal: 'Berapa jumlah garis pada paranada not balok?', jawaban: '5 garis paralel', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'musik, notasi, seni', referensi: 'Buku Seni Budaya', gambar: '', video: '' },
+            { kategori: 'Olahraga', mapel: 'PJOK', bab: 'Atletik', subbab: 'Lari', istilah: 'Lari Cepat (Sprint)', definisi: 'Lari dengan kecepatan maksimal pada jarak tertentu, biasanya 100m, 200m, atau 400m.', mudah: 'Lari cepat itu lari secepat-cepatnya sampai finish. Seperti saat kamu dikejar anjing, lari terkuat!', contoh: 'Usain Bolt, atlet legendaris, memegang rekor lari cepat 100 meter dengan waktu 9,58 detik.', soal: 'Sebutkan 3 jarak resmi lari sprint!', jawaban: '100 meter, 200 meter, dan 400 meter', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'lari, atletik, olahraga', referensi: 'Buku PJOK SMP', gambar: '', video: '' },
+            { kategori: 'Kewirausahaan', mapel: 'Kewirausahaan Dasar', bab: 'Produk', subbab: 'Inovasi', istilah: 'Inovasi', definisi: 'Proses memperkenalkan ide, barang, jasa, atau metode baru yang memberikan nilai tambah dan berbeda dari yang sudah ada.', mudah: 'Inovasi itu bikin sesuatu jadi lebih baik atau baru. Seperti tukang sepatu yang bikin sepatu dari plastik daur ulam.', contoh: 'Go-Jek dulu cuma ojek pangkalan. Lalu di-inovasi jadi aplikasi, sekarang bisa pesan makanan, belanja, dan antar barang.', soal: 'Apa perbedaan penemuan (invention) dan inovasi (innovation)?', jawaban: 'Penemuan adalah menciptakan hal baru yang belum ada, sedangkan inovasi adalah memperbaiki atau memberikan nilai tambah pada hal yang sudah ada.', level: 'Sedang', kelas: '9', status: 'Aktif', tag: 'bisnis, kreatif, inovasi', referensi: 'Buku Kewirausahaan SMP', gambar: '', video: '' },
+            { kategori: 'Lingkungan', mapel: 'Pendidikan Lingkungan', bab: 'Ekosistem', subbab: 'Rantai Makanan', istilah: 'Rantai Makanan', definisi: 'Peristiwa makan dan dimakan antar makhluk hidup dalam suatu ekosistem dengan urutan tertentu.', mudah: 'Rantai makanan itu urutan siapa makan siapa. Rumput dimakan belalang, belalang dimakan katak, katak dimakan ular.', contoh: 'Di sawah: padi dimakan tikus, tikus dimakan ular, ular dimakan elang. Kalau ular hilang, tikus akan banyak dan merusak padi.', soal: 'Dalam rantai makanan: padi → tikus → ular. Siapa konsumen tingkat I?', jawaban: 'Tikus (karena tikus memakan produsen/padi langsung)', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'ekosistem, makanan, lingkungan', referensi: 'Buku IPA/Lingkungan', gambar: '', video: '' },
+            { kategoria: 'Bahasa', mapel: 'Bahasa Jawa', bab: 'Aksara', subbab: 'Carakan', istilah: 'Aksara Jawa', definisi: 'Sistem tulisan tradisional yang digunakan untuk menulis bahasa Jawa, terdiri dari 20 aksara dasar (carakan) ha na ca ra ka.', mudah: 'Aksara Jawa itu huruf khas Jawa. Punya 20 huruf dasar dengan urutan "ha na ca ra ka da ta sa wa ga la pa dza ja ya nya ma ga ba tha nga".', contoh: 'Di rumah atau sekolah, kamu mungkin melihat tulisan di papan nama menggunakan aksara Jawa selain huruf Latin.', soal: 'Sebutkan 5 aksara pertama dalam carakan!', jawaban: 'Ha, Na, Ca, Ra, Ka', level: 'Sedang', kelas: '8', status: 'Aktif', tag: 'aksara, jawa, budaya', referensi: 'Buku Bahasa Jawa SMP', gambar: '', video: '' },
+            { kategori: 'Agama', mapel: 'Al-Quran Hadits', bab: 'Al-Quran', subbab: 'Surah', istilah: 'Surah Al-Fatihah', definisi: 'Surah pertama dalam Al-Quran yang terdiri dari 7 ayat, wajib dibaca dalam setiap rakaat shalat. Disebut juga Ummul Quran (induk Al-Quran).', mudah: 'Al-Fatihah itu surah pembuka Al-Quran. Wajib dibaca di setiap shalat. Kalau tidak baca, shalat tidak sah.', contoh: 'Saat shalat, setelah Takbiratul Ihram, kamu baca Al-Fatihah sebelum surah lain. Wajib di setiap rakaat.', soal: 'Berapa jumlah ayat dalam Surah Al-Fatihah?', jawaban: '7 ayat', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'quran, fatihah, shalat', referensi: 'Buku Al-Quran Hadits MTs', gambar: '', video: '' },
+            { kategori: 'Agama', mapel: 'SKI', bab: 'Sejarah', subbab: 'Nabi', istilah: 'Nabi Muhammad SAW', definisi: 'Nabi dan Rasul terakhir yang membawa risalah Islam. Lahir di Makkah tahun 570 M, menerima wahyu di Gua Hira pada usia 40 tahun.', mudah: 'Nabi Muhammad itu nabi terakhir umat Islam. Beliau mengajarkan Islam agar manusia hidup damai dan baik.', contoh: 'Saat kita membaca shalawat "Allahumma sholli ala Muhammad", itu menghormati dan mendoakan Nabi Muhammad SAW.', soal: 'Di gua apa Nabi Muhammad menerima wahyu pertama?', jawaban: 'Gua Hira', level: 'Mudah', kelas: 'MTs', status: 'Aktif', tag: 'nabi, muhammad, sejarah islam', referensi: 'Buku SKI MTs', gambar: '', video: '' },
+            { kategori: 'Digital', mapel: 'Literasi Digital', bab: 'Keamanan', subbab: 'Password', istilah: 'Password Kuat', definisi: 'Kata sandi yang terdiri dari minimal 8 karakter, kombinasi huruf besar, huruf kecil, angka, dan simbol untuk keamanan akun digital.', mudah: 'Password kuat itu kunci yang susah ditebak orang. Pakai huruf, angka, simbol. Jangan pakai tanggal lahir!', contoh: 'Password "123456" itu lemah. Password "B3l@jarYuk!" itu kuat karena ada huruf besar, kecil, angka, dan simbol.', soal: 'Sebutkan 3 ciri password yang kuat!', jawaban: '1. Minimal 8 karakter, 2. Kombinasi huruf besar-kecil, 3. Ada angka dan simbol, 4. Tidak mudah ditebak (bukan nama/tanggal lahir)', level: 'Mudah', kelas: '7', status: 'Aktif', tag: 'digital, keamanan, password', referensi: 'Modul Literasi Digital', gambar: '', video: '' }
+        ];
+
+        // Fix typo in data
+        SAMPLE_TERMS.forEach(t => { if(t.kategoria) { t.kategori = t.kategoria; delete t.kategoria; } });
+
+        // ========== INDEXEDDB SETUP ==========
+        let db;
+        const DB_NAME = 'GlosariumNusantaraDB';
+        const DB_VERSION = 1;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => { db = request.result; resolve(db); };
+                request.onupgradeneeded = (event) => {
+                    const database = event.target.result;
+                    if (!database.objectStoreNames.contains('terms')) {
+                        const store = database.createObjectStore('terms', { keyPath: 'id', autoIncrement: true });
+                        store.createIndex('istilah', 'istilah', { unique: false });
+                        store.createIndex('mapel', 'mapel', { unique: false });
+                        store.createIndex('status', 'status', { unique: false });
+                    }
+                    if (!database.objectStoreNames.contains('meta')) {
+                        database.createObjectStore('meta', { keyPath: 'key' });
+                    }
+                };
+            });
+        }
+
+        function dbAdd(store, data) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readwrite');
+                const req = tx.objectStore(store).add(data);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbGetAll(store) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readonly');
+                const req = tx.objectStore(store).getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbGet(store, id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readonly');
+                const req = tx.objectStore(store).get(id);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbPut(store, data) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readwrite');
+                const req = tx.objectStore(store).put(data);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbDelete(store, id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readwrite');
+                const req = tx.objectStore(store).delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbClear(store) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readwrite');
+                const req = tx.objectStore(store).clear();
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        // ========== APP STATE ==========
+        let allTerms = [];
+        let favoritIds = JSON.parse(localStorage.getItem('gn_favorit') || '[]');
+        let bookmarkIds = JSON.parse(localStorage.getItem('gn_bookmark') || '[]');
+        let riwayat = JSON.parse(localStorage.getItem('gn_riwayat') || '[]');
+        let catatan = JSON.parse(localStorage.getItem('gn_catatan') || '{}');
+        let searchCount = parseInt(localStorage.getItem('gn_search_count') || '0');
+        let termViews = JSON.parse(localStorage.getItem('gn_views') || '{}');
+        let adminLoggedIn = sessionStorage.getItem('gn_admin') === 'true';
+        let adminPassword = localStorage.getItem('gn_admin_pass') || '880088';
+        let auditLog = JSON.parse(localStorage.getItem('gn_audit') || '[]');
+        let currentQuiz = null;
+        let currentFlashcards = [];
+        let fcIndex = 0;
+        let selectedTerms = new Set();
+        let charts = {};
+
+        // ========== INIT ==========
+        async function init() {
+            await initDB();
+            const meta = await dbGetAll('meta');
+            const initialized = meta.find(m => m.key === 'initialized');
+            
+            if (!initialized) {
+                for (const term of SAMPLE_TERMS) {
+                    term.tanggal = new Date().toISOString();
+                    term.editor = 'System';
+                    term.searchCount = 0;
+                    await dbAdd('terms', term);
+                }
+                await dbAdd('meta', { key: 'initialized', value: true });
+            }
+
+            allTerms = await dbGetAll('terms');
+            
+            // Populate mapel filter
+            const mapelSet = [...new Set(allTerms.map(t => t.mapel))].sort();
+            populateMapelOptions(mapelSet);
+            
+            // Update UI
+            updateStats();
+            renderCategories();
+            renderPopularTerms();
+            renderGlosarium();
+            renderPelajaran();
+            renderFlashcardDecks();
+            updateBadges();
+            
+            // Check dark mode
+            if (localStorage.getItem('gn_dark') === 'true') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icon-moon').classList.add('hidden');
+                document.getElementById('icon-sun').classList.remove('hidden');
+            }
+
+            // Keyboard shortcut for admin
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                    e.preventDefault();
+                    openAdminLogin();
+                }
+            });
+        }
+
+        function populateMapelOptions(mapelList) {
+            const selects = ['filter-mapel', 'quiz-mapel', 'term-mapel', 'admin-filter-mapel'];
+            selects.forEach(id => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                const current = sel.value;
+                sel.innerHTML = id === 'term-mapel' || id === 'quiz-mapel' || id === 'filter-mapel' || id === 'admin-filter-mapel' 
+                    ? `<option value="">${id === 'term-mapel' ? 'Pilih Mapel' : 'Semua Mapel'}</option>` 
+                    : '<option value="">Semua Mapel</option>';
+                mapelList.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m;
+                    opt.textContent = m;
+                    sel.appendChild(opt);
+                });
+                sel.value = current;
+            });
+        }
+
+        // ========== NAVIGATION ==========
+        function navigate(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hide'));
+            document.getElementById(`page-${page}`).classList.remove('hide');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const navLink = document.querySelector(`[data-page="${page}"]`);
+            if (navLink) navLink.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (page === 'favorit') renderFavorit();
+            if (page === 'bookmark') renderBookmark();
+            if (page === 'riwayat') renderRiwayat();
+            if (page === 'catatan') renderCatatan();
+            if (page === 'analytics') renderAnalytics();
+            if (page === 'admin') renderAdmin();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        }
+
+        // ========== DARK MODE ==========
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('gn_dark', isDark);
+            document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+            document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+            if (document.getElementById('page-analytics') && !document.getElementById('page-analytics').classList.contains('hide')) {
+                renderAnalytics();
+            }
+        }
+
+        // ========== SEARCH ==========
+        function realtimeSearch(query) {
+            const dropdown = document.getElementById('search-dropdown');
+            if (!query || query.length < 1) {
+                dropdown.classList.add('hide');
+                return;
+            }
+
+            const results = fuzzySearch(query, allTerms, 8);
+            
+            if (results.length === 0) {
+                dropdown.innerHTML = `<div class="p-4 text-center text-gray-500 dark:text-slate-400">Tidak ada hasil untuk "${query}"</div>`;
+                dropdown.classList.remove('hide');
+                return;
+            }
+
+            dropdown.innerHTML = results.map(t => `
+                <div class="search-result-item p-3 border-b border-gray-100 dark:border-slate-700" onclick="showTermDetail(${t.id})">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
+                            <span class="font-bold text-blue-600 dark:text-blue-400">${t.istilah.charAt(0)}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2">
+                                <p class="font-bold truncate">${highlightMatch(t.istilah, query)}</p>
+                                <span class="badge bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">${t.mapel}</span>
+                            </div>
+                            <p class="text-sm text-gray-500 dark:text-slate-400 truncate">${t.mudah || t.definisi}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            dropdown.classList.remove('hide');
+        }
+
+        function highlightMatch(text, query) {
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<mark class="bg-yellow-200 dark:bg-yellow-600 dark:text-white">$1</mark>');
+        }
+
+        function fuzzySearch(query, list, limit = 10) {
+            query = query.toLowerCase();
+            return list.filter(t => {
+                return (t.istilah && t.istilah.toLowerCase().includes(query)) ||
+                       (t.definisi && t.definisi.toLowerCase().includes(query)) ||
+                       (t.mudah && t.mudah.toLowerCase().includes(query)) ||
+                       (t.tag && t.tag.toLowerCase().includes(query)) ||
+                       (t.mapel && t.mapel.toLowerCase().includes(query));
+            }).slice(0, limit);
+        }
+
+        function quickSearch(term) {
+            document.getElementById('hero-search').value = term;
+            realtimeSearch(term);
+        }
+
+        function startVoiceSearch() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                showToast('Browser tidak mendukung voice search', 'error');
+                return;
+            }
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'id-ID';
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('hero-search').value = transcript;
+                realtimeSearch(transcript);
+            };
+            recognition.onerror = () => showToast('Gagal mengenali suara', 'error');
+            recognition.start();
+            showToast('Bicara sekarang...', 'info');
+        }
+
+        // ========== TERM DETAIL ==========
+        async function showTermDetail(id) {
+            const term = await dbGet('terms', id);
+            if (!term) return;
+
+            // Increment views
+            termViews[id] = (termViews[id] || 0) + 1;
+            term.searchCount = (term.searchCount || 0) + 1;
+            searchCount++;
+            localStorage.setItem('gn_views', JSON.stringify(termViews));
+            localStorage.setItem('gn_search_count', searchCount);
+            await dbPut('terms', term);
+            
+            // Add to history
+            addRiwayat(term);
+
+            const modal = document.getElementById('term-modal');
+            const content = document.getElementById('term-modal-content');
+            
+            const isFav = favoritIds.includes(id);
+            const isBm = bookmarkIds.includes(id);
+            const note = catatan[id] || '';
+
+            content.innerHTML = `
+                <div class="relative">
+                    <div class="gradient-primary text-white p-6 rounded-t-2xl">
+                        <button onclick="closeTermModal()" class="absolute top-4 right-4 p-2 rounded-lg glass hover:bg-white/20 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="badge bg-white/20">${term.mapel}</span>
+                            <span class="badge bg-white/20">${term.bab || ''}</span>
+                            <span class="badge difficulty-${term.level.toLowerCase().split(' ')[0]}">${term.level}</span>
+                            <span class="badge bg-white/20">Kelas ${term.kelas}</span>
+                        </div>
+                        <h2 class="text-3xl font-bold mb-2">${term.istilah}</h2>
+                        <p class="text-blue-100 text-sm">Diperbarui: ${term.tanggal ? new Date(term.tanggal).toLocaleDateString('id-ID') : '-'} • Editor: ${term.editor || 'Admin'}</p>
+                    </div>
+                    
+                    <div class="p-6 space-y-5">
+                        ${term.gambar ? `<img src="${term.gambar}" alt="${term.istilah}" class="w-full rounded-xl" onerror="this.style.display='none'">` : ''}
+                        
+                        <div>
+                            <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                Definisi Formal
+                            </h3>
+                            <p class="text-gray-700 dark:text-slate-300">${term.definisi}</p>
+                        </div>
+
+                        <div class="bg-green-50 dark:bg-green-900/20 rounded-xl p-4 border-l-4 border-green-500">
+                            <h3 class="font-bold text-lg mb-2 flex items-center gap-2 text-green-700 dark:text-green-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                Penjelasan Mudah
+                            </h3>
+                            <p class="text-gray-700 dark:text-slate-300">${term.mudah}</p>
+                        </div>
+
+                        ${term.contoh ? `
+                        <div>
+                            <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                                Contoh Kehidupan Nyata
+                            </h3>
+                            <p class="text-gray-700 dark:text-slate-300">${term.contoh}</p>
+                        </div>` : ''}
+
+                        ${term.soal ? `
+                        <div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-4">
+                            <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                Contoh Soal
+                            </h3>
+                            <p class="font-medium mb-2">${term.soal}</p>
+                            ${term.jawaban ? `
+                            <details class="mt-2">
+                                <summary class="cursor-pointer font-semibold text-purple-600 dark:text-purple-400">Lihat Pembahasan</summary>
+                                <p class="mt-2 text-gray-700 dark:text-slate-300">${term.jawaban}</p>
+                            </details>` : ''}
+                        </div>` : ''}
+
+                        ${term.video ? `
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Video Penjelasan</h3>
+                            <a href="${term.video}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 font-semibold hover:bg-red-200 transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                Tonton di YouTube
+                            </a>
+                        </div>` : ''}
+
+                        ${term.referensi ? `
+                        <div>
+                            <h3 class="font-bold text-sm mb-1 text-gray-500">Referensi:</h3>
+                            <p class="text-sm text-gray-600 dark:text-slate-400">${term.referensi}</p>
+                        </div>` : ''}
+
+                        ${term.tag ? `
+                        <div class="flex flex-wrap gap-2">
+                            ${term.tag.split(',').map(t => `<span class="badge bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300">#${t.trim()}</span>`).join('')}
+                        </div>` : ''}
+
+                        <!-- AI Explanation Section -->
+                        <div class="border-t border-gray-200 dark:border-slate-700 pt-4">
+                            <h3 class="font-bold text-lg mb-3">Penjelasan untuk:</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="showAIExplanation(${term.id}, 'sd')" class="filter-chip">Siswa SD</button>
+                                <button onclick="showAIExplanation(${term.id}, 'smp')" class="filter-chip active">Siswa SMP</button>
+                                <button onclick="showAIExplanation(${term.id}, 'sma')" class="filter-chip">Siswa SMA</button>
+                                <button onclick="showAIExplanation(${term.id}, 'guru')" class="filter-chip">Guru</button>
+                                <button onclick="showAIExplanation(${term.id}, 'ortu')" class="filter-chip">Orang Tua</button>
+                            </div>
+                            <div id="ai-explanation" class="mt-3 p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20">
+                                <p class="text-gray-700 dark:text-slate-300">${term.mudah}</p>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-200 dark:border-slate-700">
+                            <button onclick="toggleFavorit(${term.id})" class="flex-1 min-w-[120px] py-2 px-4 rounded-lg ${isFav ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400' : 'bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300'} font-semibold text-sm hover:shadow transition">
+                                ${isFav ? '❤️ Favorit' : '🤍 Tambah Favorit'}
+                            </button>
+                            <button onclick="toggleBookmark(${term.id})" class="flex-1 min-w-[120px] py-2 px-4 rounded-lg ${isBm ? 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400' : 'bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300'} font-semibold text-sm hover:shadow transition">
+                                ${isBm ? '🔖 Tersimpan' : '📑 Bookmark'}
+                            </button>
+                            <button onclick="openNoteModal(${term.id})" class="flex-1 min-w-[120px] py-2 px-4 rounded-lg bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300 font-semibold text-sm hover:shadow transition">
+                                📝 ${note ? 'Edit Catatan' : 'Catatan'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hide');
+        }
+
+        function showAIExplanation(id, target) {
+            document.querySelectorAll('#term-modal .filter-chip').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const explanations = {
+                sd: 'Versi sederhana untuk SD: Bayangkan ini seperti hal yang kamu temui setiap hari!',
+                smp: 'Versi SMP: Penjelasan standar yang cocok untuk pemahaman konsep dasar.',
+                sma: 'Versi SMA: Konsep lebih mendalam dengan detail teknis.',
+                guru: 'Versi Guru: Penjelasan lengkap untuk pengajaran, termasuk metode penyampaian.',
+                ortu: 'Versi Orang Tua: Cara menjelaskan ke anak dengan bahasa sehari-hari.'
+            };
+            
+            const term = allTerms.find(t => t.id === id);
+            let text = term.mudah;
+            if (target === 'sd') text = `${text} Pokoknya gampang banget, kamu pasti langsung paham!`;
+            if (target === 'sma') text = `${text} Secara teknis, konsep ini melibatkan proses yang lebih kompleks yang akan dipelajari lebih lanjut.`;
+            if (target === 'guru') text = `Untuk mengajarkan: ${text} Gunakan contoh konkret dan media visual untuk membantu siswa memahami.`;
+            if (target === 'ortu') text = `Untuk anak: ${text} Ajak anak praktik langsung dengan hal di sekitar rumah.`;
+            
+            document.getElementById('ai-explanation').innerHTML = `<p class="text-gray-700 dark:text-slate-300">${text}</p>`;
+        }
+
+        function closeTermModal() {
+            document.getElementById('term-modal').classList.add('hide');
+        }
+
+        // ========== FAVORIT & BOOKMARK ==========
+        function toggleFavorit(id) {
+            const idx = favoritIds.indexOf(id);
+            if (idx > -1) {
+                favoritIds.splice(idx, 1);
+                showToast('Dihapus dari favorit', 'info');
+            } else {
+                favoritIds.push(id);
+                showToast('Ditambahkan ke favorit', 'success');
+            }
+            localStorage.setItem('gn_favorit', JSON.stringify(favoritIds));
+            updateBadges();
+            showTermDetail(id);
+        }
+
+        function toggleBookmark(id) {
+            const idx = bookmarkIds.indexOf(id);
+            if (idx > -1) {
+                bookmarkIds.splice(idx, 1);
+                showToast('Bookmark dihapus', 'info');
+            } else {
+                bookmarkIds.push(id);
+                showToast('Ditambahkan bookmark', 'success');
+            }
+            localStorage.setItem('gn_bookmark', JSON.stringify(bookmarkIds));
+            updateBadges();
+            showTermDetail(id);
+        }
+
+        function updateBadges() {
+            const favBadge = document.getElementById('fav-count-badge');
+            const bmBadge = document.getElementById('bm-count-badge');
+            if (favoritIds.length > 0) {
+                favBadge.textContent = favoritIds.length;
+                favBadge.classList.remove('hide');
+            } else favBadge.classList.add('hide');
+            if (bookmarkIds.length > 0) {
+                bmBadge.textContent = bookmarkIds.length;
+                bmBadge.classList.remove('hide');
+            } else bmBadge.classList.add('hide');
+        }
+
+        // ========== RENDER FUNCTIONS ==========
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid');
+            const mapelCounts = {};
+            allTerms.forEach(t => { mapelCounts[t.mapel] = (mapelCounts[t.mapel] || 0) + 1; });
+            
+            const icons = {
+                'Matematika': '🔢', 'IPA': '🔬', 'Biologi': '🧬', 'Fisika': '⚡', 'Kimia Dasar': '🧪',
+                'IPS': '🌍', 'Sejarah': '📜', 'Geografi': '🗺️', 'Ekonomi': '💰', 'Sosiologi Dasar': '👥',
+                'Bahasa Indonesia': '📝', 'Bahasa Inggris': '🔤', 'Bahasa Arab': '🕌', 'Bahasa Jawa': 'ꦲ',
+                'Informatika': '💻', 'Prakarya': '✂️', 'Seni Budaya': '🎨', 'PJOK': '⚽',
+                'Pendidikan Agama Islam': '☪️', 'Akidah Akhlak': '📖', 'Fikih': '📿', 'Al-Quran Hadits': '📕',
+                'SKI': '🏛️', 'PPKn': '🇮🇩', 'Literasi Digital': '🌐', 'Kewirausahaan Dasar': '💼',
+                'Pendidikan Lingkungan': '🌳'
+            };
+
+            const topMapel = Object.entries(mapelCounts).sort((a,b) => b[1] - a[1]).slice(0, 12);
+            grid.innerHTML = topMapel.map(([mapel, count]) => `
+                <div class="category-card card rounded-2xl p-4 text-center" onclick="filterByMapel('${mapel}')">
+                    <div class="text-4xl mb-2">${icons[mapel] || '📚'}</div>
+                    <h3 class="font-bold text-sm mb-1">${mapel}</h3>
+                    <p class="text-xs text-gray-500 dark:text-slate-400">${count} istilah</p>
+                </div>
+            `).join('');
+        }
+
+        function filterByMapel(mapel) {
+            navigate('glosarium');
+            document.getElementById('filter-mapel').value = mapel;
+            filterGlosarium();
+        }
+
+        function renderPopularTerms() {
+            const container = document.getElementById('popular-terms');
+            const sorted = [...allTerms].sort((a, b) => (b.searchCount || 0) - (a.searchCount || 0)).slice(0, 6);
+            
+            if (sorted.length === 0 || sorted.every(t => !t.searchCount)) {
+                // Show random terms if no views yet
+                const random = [...allTerms].sort(() => Math.random() - 0.5).slice(0, 6);
+                container.innerHTML = random.map(t => renderTermCard(t)).join('');
+            } else {
+                container.innerHTML = sorted.map(t => renderTermCard(t)).join('');
+            }
+        }
+
+        function renderTermCard(term) {
+            const isFav = favoritIds.includes(term.id);
+            return `
+                <div class="term-card card rounded-2xl p-5" onclick="showTermDetail(${term.id})">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="badge bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">${term.mapel}</span>
+                            <span class="badge difficulty-${term.level.toLowerCase().split(' ')[0]}">${term.level}</span>
+                        </div>
+                        <button onclick="event.stopPropagation(); toggleFavoritCard(${term.id})" class="text-2xl">${isFav ? '❤️' : '🤍'}</button>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">${term.istilah}</h3>
+                    <p class="text-sm text-gray-500 dark:text-slate-400 line-clamp-2 mb-3">${term.mudah || term.definisi}</p>
+                    <div class="flex items-center justify-between text-xs text-gray-400">
+                        <span>👀 ${termViews[term.id] || 0}x dilihat</span>
+                        <span class="text-blue-600 dark:text-blue-400 font-semibold">Lihat detail →</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleFavoritCard(id) {
+            const idx = favoritIds.indexOf(id);
+            if (idx > -1) favoritIds.splice(idx, 1);
+            else favoritIds.push(id);
+            localStorage.setItem('gn_favorit', JSON.stringify(favoritIds));
+            updateBadges();
+            renderPopularTerms();
+            if (!document.getElementById('page-glosarium').classList.contains('hide')) filterGlosarium();
+            if (!document.getElementById('page-favorit').classList.contains('hide')) renderFavorit();
+            showToast(idx > -1 ? 'Dihapus dari favorit' : 'Ditambahkan ke favorit', 'success');
+        }
+
+        function renderGlosarium() {
+            const grid = document.getElementById('glosarium-grid');
+            grid.innerHTML = allTerms.slice(0, 24).map(t => renderTermCard(t)).join('');
+        }
+
+        function filterGlosarium() {
+            const search = document.getElementById('glosarium-search').value.toLowerCase();
+            const mapel = document.getElementById('filter-mapel').value;
+            const kelas = document.getElementById('filter-kelas').value;
+            const level = document.getElementById('filter-level').value;
+            const status = document.getElementById('filter-status').value;
+            const sort = document.getElementById('glosarium-sort').value;
+
+            let filtered = allTerms.filter(t => {
+                if (search && !t.istilah.toLowerCase().includes(search) && !t.definisi.toLowerCase().includes(search) && !(t.mudah || '').toLowerCase().includes(search)) return false;
+                if (mapel && t.mapel !== mapel) return false;
+                if (kelas && t.kelas !== kelas) return false;
+                if (level && t.level !== level) return false;
+                if (status && t.status !== status) return false;
+                return true;
+            });
+
+            if (sort === 'az') filtered.sort((a, b) => a.istilah.localeCompare(b.istilah));
+            if (sort === 'za') filtered.sort((a, b) => b.istilah.localeCompare(a.istilah));
+            if (sort === 'new') filtered.sort((a, b) => new Date(b.tanggal || 0) - new Date(a.tanggal || 0));
+            if (sort === 'popular') filtered.sort((a, b) => (b.searchCount || 0) - (a.searchCount || 0));
+
+            const grid = document.getElementById('glosarium-grid');
+            const empty = document.getElementById('glosarium-empty');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hide');
+            } else {
+                empty.classList.add('hide');
+                grid.innerHTML = filtered.map(t => renderTermCard(t)).join('');
+            }
+        }
+
+        function renderPelajaran() {
+            const grid = document.getElementById('pelajaran-grid');
+            const mapelData = {};
+            allTerms.forEach(t => {
+                if (!mapelData[t.mapel]) mapelData[t.mapel] = { count: 0, terms: [] };
+                mapelData[t.mapel].count++;
+                mapelData[t.mapel].terms.push(t);
+            });
+
+            const icons = {
+                'Matematika': '🔢', 'IPA': '🔬', 'Biologi': '🧬', 'Fisika': '⚡', 'Kimia Dasar': '🧪',
+                'IPS': '🌍', 'Sejarah': '📜', 'Geografi': '🗺️', 'Ekonomi': '💰', 'Sosiologi Dasar': '👥',
+                'Bahasa Indonesia': '📝', 'Bahasa Inggris': '🔤', 'Bahasa Arab': '🕌', 'Bahasa Jawa': 'ꦲ',
+                'Informatika': '💻', 'Prakarya': '✂️', 'Seni Budaya': '🎨', 'PJOK': '⚽',
+                'Pendidikan Agama Islam': '☪️', 'Akidah Akhlak': '📖', 'Fikih': '📿', 'Al-Quran Hadits': '📕',
+                'SKI': '🏛️', 'PPKn': '🇮🇩', 'Literasi Digital': '🌐', 'Kewirausahaan Dasar': '💼',
+                'Pendidikan Lingkungan': '🌳'
+            };
+
+            grid.innerHTML = Object.entries(mapelData).sort((a,b) => a[0].localeCompare(b[0])).map(([mapel, data]) => `
+                <div class="card rounded-2xl p-6 cursor-pointer hover:shadow-lg transition" onclick="filterByMapel('${mapel}')">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="text-4xl">${icons[mapel] || '📚'}</div>
+                        <span class="badge bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">${data.count} istilah</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">${mapel}</h3>
+                    <p class="text-sm text-gray-500 dark:text-slate-400 mb-3">
+                        ${data.terms.slice(0, 3).map(t => t.istilah).join(', ')}${data.count > 3 ? '...' : ''}
+                    </p>
+                    <p class="text-blue-600 dark:text-blue-400 font-semibold text-sm">Lihat semua →</p>
+                </div>
+            `).join('');
+        }
+
+        function renderFavorit() {
+            const grid = document.getElementById('favorit-grid');
+            const empty = document.getElementById('favorit-empty');
+            const favTerms = allTerms.filter(t => favoritIds.includes(t.id));
+            
+            if (favTerms.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hide');
+            } else {
+                empty.classList.add('hide');
+                grid.innerHTML = favTerms.map(t => renderTermCard(t)).join('');
+            }
+        }
+
+        function renderBookmark() {
+            const grid = document.getElementById('bookmark-grid');
+            const empty = document.getElementById('bookmark-empty');
+            const bmTerms = allTerms.filter(t => bookmarkIds.includes(t.id));
+            
+            if (bmTerms.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hide');
+            } else {
+                empty.classList.add('hide');
+                grid.innerHTML = bmTerms.map(t => renderTermCard(t)).join('');
+            }
+        }
+
+        function renderRiwayat() {
+            const list = document.getElementById('riwayat-list');
+            const empty = document.getElementById('riwayat-empty');
+            
+            if (riwayat.length === 0) {
+                list.innerHTML = '';
+                empty.classList.remove('hide');
+            } else {
+                empty.classList.add('hide');
+                list.innerHTML = riwayat.slice().reverse().map(r => `
+                    <div class="card rounded-xl p-4 flex items-center gap-3 cursor-pointer hover:shadow-md transition" onclick="showTermDetail(${r.id})">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                            <span class="font-bold text-blue-600 dark:text-blue-400">${r.istilah.charAt(0)}</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold">${r.istilah}</p>
+                            <p class="text-xs text-gray-500 dark:text-slate-400">${r.mapel} • ${new Date(r.time).toLocaleString('id-ID')}</p>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function addRiwayat(term) {
+            riwayat.push({ id: term.id, istilah: term.istilah, mapel: term.mapel, time: Date.now() });
+            if (riwayat.length > 50) riwayat = riwayat.slice(-50);
+            localStorage.setItem('gn_riwayat', JSON.stringify(riwayat));
+        }
+
+        function clearHistory() {
+            riwayat = [];
+            localStorage.setItem('gn_riwayat', JSON.stringify(riwayat));
+            renderRiwayat();
+            showToast('Riwayat dihapus', 'success');
+        }
+
+        function renderCatatan() {
+            const list = document.getElementById('catatan-list');
+            const empty = document.getElementById('catatan-empty');
+            const noteEntries = Object.entries(catatan).filter(([id, note]) => note && note.trim());
+            
+            if (noteEntries.length === 0) {
+                list.innerHTML = '';
+                empty.classList.remove('hide');
+            } else {
+                empty.classList.add('hide');
+                list.innerHTML = noteEntries.map(([id, note]) => {
+                    const term = allTerms.find(t => t.id == id);
+                    if (!term) return '';
+                    return `
+                        <div class="card rounded-xl p-4">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h3 class="font-bold">${term.istilah}</h3>
+                                    <p class="text-xs text-gray-500 dark:text-slate-400">${term.mapel}</p>
+                                </div>
+                                <button onclick="deleteNote(${id})" class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-2 rounded-lg transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg>
+                                </button>
+                            </div>
+                            <p class="text-sm text-gray-700 dark:text-slate-300 whitespace-pre-wrap">${note}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function openNoteModal(id) {
+            document.getElementById('note-term-id').value = id;
+            document.getElementById('note-text').value = catatan[id] || '';
+            document.getElementById('note-modal').classList.remove('hide');
+        }
+
+        function closeNoteModal() {
+            document.getElementById('note-modal').classList.add('hide');
+        }
+
+        function saveNote() {
+            const id = document.getElementById('note-term-id').value;
+            const text = document.getElementById('note-text').value;
+            catatan[id] = text;
+            localStorage.setItem('gn_catatan', JSON.stringify(catatan));
+            closeNoteModal();
+            showToast('Catatan disimpan', 'success');
+        }
+
+        function deleteNote(id) {
+            delete catatan[id];
+            localStorage.setItem('gn_catatan', JSON.stringify(catatan));
+            renderCatatan();
+            showToast('Catatan dihapus', 'info');
+        }
+
+        // ========== QUIZ ==========
+        function startQuiz() {
+            const mapel = document.getElementById('quiz-mapel').value;
+            const type = document.getElementById('quiz-type').value;
+            const count = parseInt(document.getElementById('quiz-count').value);
+
+            let pool = allTerms.filter(t => t.status === 'Aktif');
+            if (mapel) pool = pool.filter(t => t.mapel === mapel);
+
+            if (pool.length < 4) {
+                showToast('Butuh minimal 4 istilah untuk quiz', 'error');
+                return;
+            }
+
+            const questions = [];
+            for (let i = 0; i < Math.min(count, pool.length); i++) {
+                const term = pool[Math.floor(Math.random() * pool.length)];
+                if (type === 'pg') {
+                    const options = [term.definisi];
+                    while (options.length < 4) {
+                        const rand = pool[Math.floor(Math.random() * pool.length)];
+                        if (!options.includes(rand.definisi)) options.push(rand.definisi);
+                    }
+                    options.sort(() => Math.random() - 0.5);
+                    questions.push({
+                        type: 'pg',
+                        question: `Apa definisi dari "${term.istilah}"?`,
+                        options,
+                        answer: term.definisi,
+                        term: term
+                    });
+                } else {
+                    const isTrue = Math.random() > 0.5;
+                    let statement;
+                    if (isTrue) {
+                        statement = `${term.istilah}: ${term.definisi}`;
+                    } else {
+                        const rand = pool[Math.floor(Math.random() * pool.length)];
+                        statement = `${term.istilah}: ${rand.definisi}`;
+                    }
+                    questions.push({
+                        type: 'bs',
+                        question: `Benar atau Salah? "${statement}"`,
+                        options: ['Benar', 'Salah'],
+                        answer: isTrue ? 'Benar' : 'Salah',
+                        term: term
+                    });
+                }
+            }
+
+            currentQuiz = { questions, current: 0, score: 0, answers: [] };
+            document.getElementById('quiz-setup').classList.add('hide');
+            document.getElementById('quiz-active').classList.remove('hide');
+            document.getElementById('quiz-total').textContent = questions.length;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = currentQuiz.questions[currentQuiz.current];
+            document.getElementById('quiz-current').textContent = currentQuiz.current + 1;
+            document.getElementById('quiz-score').textContent = currentQuiz.score;
+            document.getElementById('quiz-progress').style.width = `${((currentQuiz.current) / currentQuiz.questions.length) * 100}%`;
+            
+            document.getElementById('quiz-question').innerHTML = `<h3 class="text-xl font-bold">${q.question}</h3>`;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, i) => `
+                <div class="quiz-option card rounded-xl p-4 border-2 border-gray-200 dark:border-slate-700" onclick="selectAnswer(${i})" data-index="${i}">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center font-bold text-blue-600 dark:text-blue-400">${String.fromCharCode(65 + i)}</div>
+                        <p>${opt}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('quiz-next-btn').classList.add('hide');
+        }
+
+        let selectedAnswer = null;
+        function selectAnswer(idx) {
+            const q = currentQuiz.questions[currentQuiz.current];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected', 'correct', 'wrong');
+                opt.onclick = null;
+                if (q.options[i] === q.answer) opt.classList.add('correct');
+                else if (i === idx) opt.classList.add('wrong');
+            });
+
+            if (q.options[idx] === q.answer) {
+                currentQuiz.score++;
+                showToast('Benar! 🎉', 'success');
+            } else {
+                showToast('Belum tepat', 'error');
+            }
+
+            document.getElementById('quiz-score').textContent = currentQuiz.score;
+            document.getElementById('quiz-next-btn').classList.remove('hide');
+        }
+
+        function nextQuestion() {
+            currentQuiz.current++;
+            if (currentQuiz.current >= currentQuiz.questions.length) {
+                finishQuiz();
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-active').classList.add('hide');
+            document.getElementById('quiz-result').classList.remove('hide');
+            document.getElementById('quiz-final-score').textContent = currentQuiz.score;
+            document.getElementById('quiz-final-total').textContent = currentQuiz.questions.length;
+            
+            const percentage = (currentQuiz.score / currentQuiz.questions.length) * 100;
+            let emoji = '🎉';
+            if (percentage >= 80) emoji = '🏆';
+            else if (percentage >= 60) emoji = '😊';
+            else if (percentage >= 40) emoji = '💪';
+            else emoji = '📚';
+            document.getElementById('quiz-result-emoji').textContent = emoji;
+        }
+
+        // ========== FLASHCARD ==========
+        function renderFlashcardDecks() {
+            const container = document.getElementById('flashcard-decks');
+            const mapelData = {};
+            allTerms.forEach(t => {
+                if (!mapelData[t.mapel]) mapelData[t.mapel] = [];
+                mapelData[t.mapel].push(t);
+            });
+
+            container.innerHTML = Object.entries(mapelData).filter(([_, terms]) => terms.length >= 3).map(([mapel, terms]) => `
+                <div class="card rounded-xl p-4 cursor-pointer hover:shadow-lg transition" onclick="selectDeck('${mapel}')">
+                    <h4 class="font-bold mb-1">${mapel}</h4>
+                    <p class="text-xs text-gray-500 dark:text-slate-400">${terms.length} kartu</p>
+                </div>
+            `).join('');
+        }
+
+        let selectedDeck = null;
+        function selectDeck(mapel) {
+            selectedDeck = mapel;
+            document.querySelectorAll('#flashcard-decks .card').forEach(c => c.classList.remove('active', 'ring-2', 'ring-blue-500'));
+            event.currentTarget.classList.add('active', 'ring-2', 'ring-blue-500');
+        }
+
+        function startFlashcard() {
+            if (!selectedDeck) {
+                showToast('Pilih deck dulu', 'error');
+                return;
+            }
+            currentFlashcards = allTerms.filter(t => t.mapel === selectedDeck && t.status === 'Aktif');
+            if (currentFlashcards.length === 0) {
+                showToast('Tidak ada kartu', 'error');
+                return;
+            }
+            fcIndex = 0;
+            document.getElementById('flashcard-setup').classList.add('hide');
+            document.getElementById('flashcard-active').classList.remove('hide');
+            document.getElementById('fc-total').textContent = currentFlashcards.length;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const card = currentFlashcards[fcIndex];
+            document.getElementById('fc-current').textContent = fcIndex + 1;
+            document.getElementById('fc-term').textContent = card.istilah;
+            document.getElementById('fc-def').textContent = card.mudah || card.definisi;
+            document.getElementById('fc-progress').style.width = `${((fcIndex) / currentFlashcards.length) * 100}%`;
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            fcIndex++;
+            if (fcIndex >= currentFlashcards.length) {
+                showToast('Flashcard selesai! 🎉', 'success');
+                navigate('flashcard');
+                document.getElementById('flashcard-setup').classList.remove('hide');
+                document.getElementById('flashcard-active').classList.add('hide');
+            } else {
+                renderFlashcard();
+            }
+        }
+
+        // ========== ANALYTICS ==========
+        function renderAnalytics() {
+            // Destroy existing charts
+            Object.values(charts).forEach(c => c && c.destroy());
+            
+            // Chart: Terms per Mapel
+            const mapelCounts = {};
+            allTerms.forEach(t => { mapelCounts[t.mapel] = (mapelCounts[t.mapel] || 0) + 1; });
+            const topMapel = Object.entries(mapelCounts).sort((a,b) => b[1] - a[1]).slice(0, 8);
+            
+            const ctx1 = document.getElementById('chart-mapel').getContext('2d');
+            charts.mapel = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: topMapel.map(m => m[0]),
+                    datasets: [{
+                        label: 'Jumlah Istilah',
+                        data: topMapel.map(m => m[1]),
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Chart: Trend (simulated)
+            const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+            const trend = days.map(() => Math.floor(Math.random() * 50) + 10);
+            const ctx2 = document.getElementById('chart-trend').getContext('2d');
+            charts.trend = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Pencarian',
+                        data: trend,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Popular terms
+            const popular = [...allTerms].sort((a,b) => (b.searchCount || 0) - (a.searchCount || 0)).slice(0, 5);
+            document.getElementById('analytics-popular').innerHTML = popular.map((t, i) => `
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg ${i === 0 ? 'bg-yellow-100 text-yellow-600' : i === 1 ? 'bg-gray-100 text-gray-600' : i === 2 ? 'bg-orange-100 text-orange-600' : 'bg-blue-100 text-blue-600'} flex items-center justify-center font-bold">${i + 1}</div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-sm">${t.istilah}</p>
+                        <p class="text-xs text-gray-500 dark:text-slate-400">${t.mapel}</p>
+                    </div>
+                    <span class="text-sm font-bold">${t.searchCount || 0}x</span>
+                </div>
+            `).join('');
+
+            // Chart: Difficulty
+            const diffCounts = { 'Mudah': 0, 'Sedang': 0, 'Sulit': 0, 'Sangat Sulit': 0 };
+            allTerms.forEach(t => { if (diffCounts[t.level] !== undefined) diffCounts[t.level]++; });
+            const ctx3 = document.getElementById('chart-difficulty').getContext('2d');
+            charts.difficulty = new Chart(ctx3, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(diffCounts),
+                    datasets: [{
+                        data: Object.values(diffCounts),
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444', '#7c3aed']
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        // ========== ADMIN ==========
+        function openAdminLogin() {
+            if (adminLoggedIn) {
+                navigate('admin');
+                renderAdmin();
+            } else {
+                document.getElementById('admin-login-modal').classList.remove('hide');
+            }
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hide');
+            document.getElementById('admin-password').value = '';
+        }
+
+        function loginAdmin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-password').value;
+            if (pass === adminPassword) {
+                adminLoggedIn = true;
+                sessionStorage.setItem('gn_admin', 'true');
+                closeAdminLogin();
+                addAuditLog('Admin login');
+                showToast('Login berhasil', 'success');
+                navigate('admin');
+                renderAdmin();
+            } else {
+                showToast('Password salah', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            adminLoggedIn = false;
+            sessionStorage.removeItem('gn_admin');
+            addAuditLog('Admin logout');
+            showToast('Logout berhasil', 'info');
+            navigate('home');
+        }
+
+        function adminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.add('hide'));
+            document.getElementById(`admin-tab-${tab}`).classList.remove('hide');
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            
+            if (tab === 'dashboard') renderAdminDashboard();
+            if (tab === 'manage') renderAdminTable();
+            if (tab === 'review') renderReviewList();
+            if (tab === 'add') resetForm();
+            if (tab === 'settings') renderAuditLog();
+        }
+
+        function renderAdmin() {
+            if (!adminLoggedIn) return;
+            renderAdminDashboard();
+        }
+
+        async function renderAdminDashboard() {
+            document.getElementById('admin-stat-total').textContent = allTerms.length;
+            document.getElementById('admin-stat-active').textContent = allTerms.filter(t => t.status === 'Aktif').length;
+            document.getElementById('admin-stat-search').textContent = searchCount;
+            
+            const popular = [...allTerms].sort((a,b) => (b.searchCount || 0) - (a.searchCount || 0)).slice(0, 5);
+            document.getElementById('admin-popular-list').innerHTML = popular.map((t, i) => `
+                <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800">
+                    <span class="font-bold text-lg text-gray-400">${i + 1}.</span>
+                    <div class="flex-1">
+                        <p class="font-semibold">${t.istilah}</p>
+                        <p class="text-xs text-gray-500 dark:text-slate-400">${t.mapel}</p>
+                    </div>
+                    <span class="font-bold">${t.searchCount || 0}x</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminTable() {
+            const search = document.getElementById('admin-search').value.toLowerCase();
+            const mapel = document.getElementById('admin-filter-mapel').value;
+            const status = document.getElementById('admin-filter-status').value;
+            
+            let filtered = allTerms.filter(t => {
+                if (search && !t.istilah.toLowerCase().includes(search)) return false;
+                if (mapel && t.mapel !== mapel) return false;
+                if (status && t.status !== status) return false;
+                return true;
+            });
+
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = filtered.map(t => `
+                <tr>
+                    <td class="px-4 py-3"><input type="checkbox" class="admin-check" value="${t.id}" onchange="updateSelected()"></td>
+                    <td class="px-4 py-3 font-semibold">${t.istilah}</td>
+                    <td class="px-4 py-3 text-sm">${t.mapel}</td>
+                    <td class="px-4 py-3"><span class="badge difficulty-${t.level.toLowerCase().split(' ')[0]}">${t.level}</span></td>
+                    <td class="px-4 py-3"><span class="badge status-${t.status.toLowerCase()}">${t.status}</span></td>
+                    <td class="px-4 py-3">
+                        <div class="flex gap-1">
+                            <button onclick="editTerm(${t.id})" class="p-2 rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 hover:bg-blue-200 transition" title="Edit">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </button>
+                            <button onclick="duplicateTerm(${t.id})" class="p-2 rounded-lg bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400 hover:bg-green-200 transition" title="Duplikasi">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            </button>
+                            <button onclick="deleteTerm(${t.id})" class="p-2 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 hover:bg-red-200 transition" title="Hapus">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateSelected() {
+            selectedTerms = new Set();
+            document.querySelectorAll('.admin-check:checked').forEach(c => selectedTerms.add(parseInt(c.value)));
+        }
+
+        function selectAllAdmin() {
+            document.querySelectorAll('.admin-check').forEach(c => {
+                c.checked = true;
+                selectedTerms.add(parseInt(c.value));
+            });
+        }
+
+        function toggleSelectAll(source) {
+            document.querySelectorAll('.admin-check').forEach(c => {
+                c.checked = source.checked;
+                if (source.checked) selectedTerms.add(parseInt(c.value));
+                else selectedTerms.delete(parseInt(c.value));
+            });
+        }
+
+        async function bulkAction(action) {
+            if (selectedTerms.size === 0) {
+                showToast('Pilih istilah dulu', 'error');
+                return;
+            }
+            
+            if (action === 'delete') {
+                if (!confirm(`Hapus ${selectedTerms.size} istilah?`)) return;
+                for (const id of selectedTerms) {
+                    await dbDelete('terms', id);
+                }
+                addAuditLog(`Bulk delete ${selectedTerms.size} terms`);
+                showToast(`${selectedTerms.size} istilah dihapus`, 'success');
+            } else if (action === 'active') {
+                for (const id of selectedTerms) {
+                    const term = await dbGet('terms', id);
+                    term.status = 'Aktif';
+                    await dbPut('terms', term);
+                }
+                addAuditLog(`Bulk activate ${selectedTerms.size} terms`);
+                showToast(`${selectedTerms.size} istilah diaktifkan`, 'success');
+            }
+            
+            selectedTerms.clear();
+            allTerms = await dbGetAll('terms');
+            renderAdminTable();
+            updateStats();
+        }
+
+        async function editTerm(id) {
+            const term = await dbGet('terms', id);
+            document.getElementById('term-id').value = term.id;
+            document.getElementById('term-kategori').value = term.kategori || '';
+            document.getElementById('term-mapel').value = term.mapel;
+            document.getElementById('term-bab').value = term.bab || '';
+            document.getElementById('term-subbab').value = term.subbab || '';
+            document.getElementById('term-istilah').value = term.istilah;
+            document.getElementById('term-definisi').value = term.definisi;
+            document.getElementById('term-mudah').value = term.mudah || '';
+            document.getElementById('term-contoh').value = term.contoh || '';
+            document.getElementById('term-soal').value = term.soal || '';
+            document.getElementById('term-jawaban').value = term.jawaban || '';
+            document.getElementById('term-video').value = term.video || '';
+            document.getElementById('term-gambar').value = term.gambar || '';
+            document.getElementById('term-level').value = term.level;
+            document.getElementById('term-kelas').value = term.kelas;
+            document.getElementById('term-status').value = term.status;
+            document.getElementById('term-tag').value = term.tag || '';
+            document.getElementById('term-referensi').value = term.referensi || '';
+            document.getElementById('form-title').textContent = 'Edit Istilah';
+            adminTab('add');
+        }
+
+        async function duplicateTerm(id) {
+            const term = await dbGet('terms', id);
+            const newTerm = { ...term };
+            delete newTerm.id;
+            newTerm.istilah = term.istilah + ' (Copy)';
+            newTerm.status = 'Draft';
+            newTerm.tanggal = new Date().toISOString();
+            await dbAdd('terms', newTerm);
+            allTerms = await dbGetAll('terms');
+            renderAdminTable();
+            addAuditLog(`Duplicated term: ${term.istilah}`);
+            showToast('Istilah diduplikasi', 'success');
+        }
+
+        async function deleteTerm(id) {
+            if (!confirm('Yakin hapus istilah ini?')) return;
+            await dbDelete('terms', id);
+            allTerms = await dbGetAll('terms');
+            renderAdminTable();
+            updateStats();
+            addAuditLog(`Deleted term ID: ${id}`);
+            showToast('Istilah dihapus', 'success');
+        }
+
+        async function saveTerm(e) {
+            e.preventDefault();
+            const id = document.getElementById('term-id').value;
+            const term = {
+                kategori: document.getElementById('term-kategori').value,
+                mapel: document.getElementById('term-mapel').value,
+                bab: document.getElementById('term-bab').value,
+                subbab: document.getElementById('term-subbab').value,
+                istilah: document.getElementById('term-istilah').value,
+                definisi: document.getElementById('term-definisi').value,
+                mudah: document.getElementById('term-mudah').value,
+                contoh: document.getElementById('term-contoh').value,
+                soal: document.getElementById('term-soal').value,
+                jawaban: document.getElementById('term-jawaban').value,
+                video: document.getElementById('term-video').value,
+                gambar: document.getElementById('term-gambar').value,
+                level: document.getElementById('term-level').value,
+                kelas: document.getElementById('term-kelas').value,
+                status: document.getElementById('term-status').value,
+                tag: document.getElementById('term-tag').value,
+                referensi: document.getElementById('term-referensi').value,
+                tanggal: new Date().toISOString(),
+                editor: 'Admin'
+            };
+
+            if (id) {
+                term.id = parseInt(id);
+                term.searchCount = (await dbGet('terms', parseInt(id)))?.searchCount || 0;
+                await dbPut('terms', term);
+                addAuditLog(`Updated term: ${term.istilah}`);
+                showToast('Istilah diperbarui', 'success');
+            } else {
+                term.searchCount = 0;
+                await dbAdd('terms', term);
+                addAuditLog(`Added term: ${term.istilah}`);
+                showToast('Istilah ditambahkan', 'success');
+            }
+
+            allTerms = await dbGetAll('terms');
+            resetForm();
+            adminTab('manage');
+            updateStats();
+            renderCategories();
+            renderPelajaran();
+        }
+
+        function resetForm() {
+            document.getElementById('term-form').reset();
+            document.getElementById('term-id').value = '';
+            document.getElementById('form-title').textContent = 'Tambah Istilah Baru';
+        }
+
+        // ========== IMPORT/EXPORT ==========
+        async function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const content = e.target.result;
+                    let data;
+                    if (file.name.endsWith('.json')) {
+                        data = JSON.parse(content);
+                    } else if (file.name.endsWith('.csv')) {
+                        data = parseCSV(content);
+                    } else if (file.name.endsWith('.txt')) {
+                        data = content.split('\n').filter(l => l.trim()).map(line => {
+                            const parts = line.split('|');
+                            return { istilah: parts[0], mapel: parts[1] || 'Umum', definisi: parts[2] || '', mudah: parts[3] || '', level: 'Mudah', status: 'Aktif' };
+                        });
+                    }
+                    
+                    let count = 0;
+                    for (const term of data) {
+                        term.tanggal = new Date().toISOString();
+                        term.editor = 'Import';
+                        term.searchCount = 0;
+                        await dbAdd('terms', term);
+                        count++;
+                    }
+                    allTerms = await dbGetAll('terms');
+                    const mapelSet = [...new Set(allTerms.map(t => t.mapel))].sort();
+                    populateMapelOptions(mapelSet);
+                    updateStats();
+                    renderCategories();
+                    renderPelajaran();
+                    addAuditLog(`Imported ${count} terms`);
+                    showToast(`${count} istilah diimport`, 'success');
+                } catch (err) {
+                    showToast('Gagal import: ' + err.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        async function importFromText() {
+            const text = document.getElementById('import-text').value.trim();
+            if (!text) { showToast('Paste data dulu', 'error'); return; }
+            try {
+                const data = JSON.parse(text);
+                let count = 0;
+                for (const term of data) {
+                    term.tanggal = new Date().toISOString();
+                    term.editor = 'Import';
+                    term.searchCount = 0;
+                    await dbAdd('terms', term);
+                    count++;
+                }
+                allTerms = await dbGetAll('terms');
+                const mapelSet = [...new Set(allTerms.map(t => t.mapel))].sort();
+                populateMapelOptions(mapelSet);
+                updateStats();
+                renderCategories();
+                renderPelajaran();
+                addAuditLog(`Imported ${count} terms from text`);
+                showToast(`${count} istilah diimport`, 'success');
+                document.getElementById('import-text').value = '';
+            } catch (err) {
+                showToast('Format JSON tidak valid', 'error');
+            }
+        }
+
+        function parseCSV(text) {
+            const lines = text.split('\n');
+            const headers = lines[0].split(',').map(h => h.trim());
+            return lines.slice(1).filter(l => l.trim()).map(line => {
+                const values = line.split(',').map(v => v.trim());
+                const obj = {};
+                headers.forEach((h, i) => obj[h] = values[i] || '');
+                return obj;
+            });
+        }
+
+        function exportData(format) {
+            let content, filename, type;
+            
+            if (format === 'json') {
+                content = JSON.stringify(allTerms, null, 2);
+                filename = 'glosarium.json';
+                type = 'application/json';
+            } else if (format === 'csv') {
+                const headers = ['istilah', 'mapel', 'definisi', 'mudah', 'level', 'status', 'kelas'];
+                const rows = allTerms.map(t => headers.map(h => `"${(t[h] || '').toString().replace(/"/g, '""')}"`).join(','));
+                content = headers.join(',') + '\n' + rows.join('\n');
+                filename = 'glosarium.csv';
+                type = 'text/csv';
+            } else if (format === 'txt') {
+                content = allTerms.map(t => `${t.istilah}|${t.mapel}|${t.definisi}|${t.mudah || ''}`).join('\n');
+                filename = 'glosarium.txt';
+                type = 'text/plain';
+            }
+            
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            addAuditLog(`Exported data as ${format.toUpperCase()}`);
+            showToast(`Data diexport sebagai ${format.toUpperCase()}`, 'success');
+        }
+
+        // ========== REVIEW SYSTEM ==========
+        function renderReviewList() {
+            const reviewTerms = allTerms.filter(t => t.status === 'Review');
+            const list = document.getElementById('review-list');
+            const empty = document.getElementById('review-empty');
+            
+            if (reviewTerms.length === 0) {
+                list.innerHTML = '';
+                empty.classList.remove('hide');
+            } else {
+                empty.classList.add('hide');
+                list.innerHTML = reviewTerms.map(t => `
+                    <div class="card rounded-2xl p-5">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-bold text-lg">${t.istilah}</h3>
+                                <p class="text-sm text-gray-500 dark:text-slate-400">${t.mapel} • ${t.level}</p>
+                            </div>
+                            <span class="badge status-review">Review</span>
+                        </div>
+                        <p class="text-sm text-gray-700 dark:text-slate-300 mb-4">${t.definisi}</p>
+                        <div class="flex gap-2">
+                            <button onclick="reviewAction(${t.id}, 'approve')" class="px-4 py-2 rounded-lg bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400 font-semibold text-sm hover:bg-green-200 transition">✓ Setujui</button>
+                            <button onclick="reviewAction(${t.id}, 'reject')" class="px-4 py-2 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 font-semibold text-sm hover:bg-red-200 transition">✗ Tolak</button>
+                            <button onclick="reviewAction(${t.id}, 'revise')" class="px-4 py-2 rounded-lg bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400 font-semibold text-sm hover:bg-yellow-200 transition">→ Revisi</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function reviewAction(id, action) {
+            const term = await dbGet('terms', id);
+            if (action === 'approve') {
+                term.status = 'Aktif';
+                term.reviewNote = 'Disetujui';
+            } else if (action === 'reject') {
+                term.status = 'Draft';
+                term.reviewNote = 'Ditolak';
+            } else if (action === 'revise') {
+                term.status = 'Draft';
+                term.reviewNote = 'Perlu revisi';
+            }
+            await dbPut('terms', term);
+            allTerms = await dbGetAll('terms');
+            renderReviewList();
+            addAuditLog(`Review ${action} for term ID: ${id}`);
+            showToast(`Istilah ${action === 'approve' ? 'disetujui' : action === 'reject' ? 'ditolak' : 'direvisi'}`, 'success');
+        }
+
+        // ========== SETTINGS ==========
+        function changePassword() {
+            const old = document.getElementById('old-pass').value;
+            const newP = document.getElementById('new-pass').value;
+            
+            if (old !== adminPassword) {
+                showToast('Password lama salah', 'error');
+                return;
+            }
+            if (newP.length < 4) {
+                showToast('Password baru minimal 4 karakter', 'error');
+                return;
+            }
+            
+            adminPassword = newP;
+            localStorage.setItem('gn_admin_pass', newP);
+            addAuditLog('Password changed');
+            document.getElementById('old-pass').value = '';
+            document.getElementById('new-pass').value = '';
+            showToast('Password diubah', 'success');
+        }
+
+        function backupData() {
+            const data = {
+                terms: allTerms,
+                favorit: favoritIds,
+                bookmark: bookmarkIds,
+                riwayat: riwayat,
+                catatan: catatan,
+                searchCount: searchCount,
+                termViews: termViews,
+                timestamp: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `glosarium-backup-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            addAuditLog('Backup created');
+            showToast('Backup dibuat', 'success');
+        }
+
+        async function restoreData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (data.terms) {
+                            await dbClear('terms');
+                            for (const term of data.terms) {
+                                await dbAdd('terms', term);
+                            }
+                            allTerms = await dbGetAll('terms');
+                        }
+                        if (data.favorit) { favoritIds = data.favorit; localStorage.setItem('gn_favorit', JSON.stringify(favoritIds)); }
+                        if (data.bookmark) { bookmarkIds = data.bookmark; localStorage.setItem('gn_bookmark', JSON.stringify(bookmarkIds)); }
+                        if (data.riwayat) { riwayat = data.riwayat; localStorage.setItem('gn_riwayat', JSON.stringify(riwayat)); }
+                        if (data.catatan) { catatan = data.catatan; localStorage.setItem('gn_catatan', JSON.stringify(catatan)); }
+                        if (data.searchCount) { searchCount = data.searchCount; localStorage.setItem('gn_search_count', searchCount); }
+                        if (data.termViews) { termViews = data.termViews; localStorage.setItem('gn_views', JSON.stringify(termViews)); }
+                        
+                        updateStats();
+                        updateBadges();
+                        renderCategories();
+                        renderPelajaran();
+                        addAuditLog('Data restored');
+                        showToast('Data direstore', 'success');
+                    } catch (err) {
+                        showToast('Gagal restore', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        async function resetData() {
+            if (!confirm('Reset semua data ke data awal? Ini akan menghapus semua perubahan!')) return;
+            await dbClear('terms');
+            for (const term of SAMPLE_TERMS) {
+                term.tanggal = new Date().toISOString();
+                term.editor = 'System';
+                term.searchCount = 0;
+                await dbAdd('terms', term);
+            }
+            allTerms = await dbGetAll('terms');
+            favoritIds = []; bookmarkIds = []; riwayat = []; catatan = {}; searchCount = 0; termViews = {};
+            localStorage.removeItem('gn_favorit');
+            localStorage.removeItem('gn_bookmark');
+            localStorage.removeItem('gn_riwayat');
+            localStorage.removeItem('gn_catatan');
+            localStorage.removeItem('gn_search_count');
+            localStorage.removeItem('gn_views');
+            updateStats();
+            updateBadges();
+            renderCategories();
+            renderPelajaran();
+            renderAdminTable();
+            addAuditLog('Data reset to initial');
+            showToast('Data direset', 'success');
+        }
+
+        function addAuditLog(action) {
+            auditLog.unshift({ action, time: new Date().toISOString() });
+            if (auditLog.length > 50) auditLog = auditLog.slice(0, 50);
+            localStorage.setItem('gn_audit', JSON.stringify(auditLog));
+            renderAuditLog();
+        }
+
+        function renderAuditLog() {
+            const container = document.getElementById('audit-log');
+            if (!container) return;
+            container.innerHTML = auditLog.slice(0, 10).map(log => `
+                <div class="flex items-center gap-3 p-2 rounded-lg bg-gray-50 dark:bg-slate-800 text-sm">
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    <span class="flex-1">${log.action}</span>
+                    <span class="text-xs text-gray-500 dark:text-slate-400">${new Date(log.time).toLocaleString('id-ID')}</span>
+                </div>
+            `).join('');
+        }
+
+        // ========== STATS ==========
+        function updateStats() {
+            document.getElementById('stat-total-terms').textContent = allTerms.length;
+            document.getElementById('stat-searches').textContent = searchCount;
+            document.getElementById('stat-active').textContent = allTerms.filter(t => t.status === 'Aktif').length;
+        }
+
+        // ========== TOAST ==========
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warning: 'bg-yellow-500'
+            };
+            const toast = document.createElement('div');
+            toast.className = `toast ${colors[type]} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 max-w-xs`;
+            toast.innerHTML = `
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Close search dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('search-dropdown');
+            const search = document.getElementById('hero-search');
+            if (dropdown && !dropdown.contains(e.target) && e.target !== search) {
+                dropdown.classList.add('hide');
+            }
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
